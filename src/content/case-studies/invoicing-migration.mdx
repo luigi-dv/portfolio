@@ -1,10 +1,10 @@
-At Zoloo, a SaaS platform for bol.com sellers, I'm leading the migration of our core business domains out of the monolith into microservices. This one is about invoicing: generating, numbering, storing and delivering every invoice and credit note, including the upload to bol.com.
+At Zoloo, a SaaS platform for bol.com sellers, I led the migration of our core business domains out of the monolith into microservices. This one is about invoicing: generating, numbering, storing and delivering every invoice and credit note, including the upload to bol.com.
 
 ## How we ended up starting with invoicing
 
 The first plan was actually to migrate the big Orders functionality. Invoicing was one sub-functionality living inside it. When we went deeper into orders, invoicing was the piece that made the most sense to move first, into its own single-responsibility service. What we were aiming for was clear: better issue tracking, no downtime and more reliability.
 
-It also had to go before orders. If orders moved first, the new orders service would have inherited invoice data it should never own. Getting invoicing out first gives us a cleaner code structure for future updates and for other shop integrations.
+It also had to go before orders. If orders moved first, the new orders service would have inherited invoice data it should never own. Getting invoicing out first gave us a cleaner code structure for future updates and for other shop integrations.
 
 ## What I had to take care of
 
@@ -76,8 +76,8 @@ Some things I never delegated: queries, data checks, running scripts, business m
 
 - **40M+ historical invoices and credit notes** in the new service with **zero records lost**, checked by counts, storage samples and side-by-side generation.
 - No maintenance window: the whole migration ran with live traffic.
-- The new service now issues invoices for the first accounts, covering every type of invoice, numbered exactly where the monolith stopped, and we're moving the rest progressively.
-- Invoicing now deploys on its own in minutes, with its own dashboard, instead of going with every monolith release.
+- When my contract ended in November 2026, the new service was issuing invoices for the first accounts, covering every type of invoice, numbered exactly where the monolith stopped, with the rest moving progressively.
+- Invoicing deploys on its own in minutes, with its own dashboard, instead of going with every monolith release.
 
 ## If you're about to do something similar
 

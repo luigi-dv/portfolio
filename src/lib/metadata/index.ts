@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 /** The home page's preview, and the fallback for pages without their own */
 export const siteOpenGraph = {
   description:
-    'Full-stack engineer shipping web, mobile and cloud products from architecture to production. Senior engineer at Zoloo, founder of Ldvloper and Syncflow.',
+    'Full-stack engineer shipping web, mobile and cloud products from architecture to production. Founder of Ldvloper and Syncflow, previously senior engineer at Zoloo.',
   firstName: 'Luigelo',
   lastName: 'Davila',
   locale: 'en_US',

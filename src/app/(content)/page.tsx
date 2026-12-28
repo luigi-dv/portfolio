@@ -68,7 +68,7 @@ const Home = async () => {
     <>
       <ProfileJsonLd
         profile={profile}
-        currentWork={work[0]}
+        employer={ventures.company}
         education={educationData.education}
         sameAs={sameAs}
       />

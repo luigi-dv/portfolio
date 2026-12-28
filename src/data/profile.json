@@ -5,7 +5,7 @@
   "availability": "Open to full-stack and mobile roles, remote in the EU or B2B.",
   "summary": [
     "I've spent 5 years taking software from architecture to production across web, mobile, backend and cloud.",
-    "At **Zoloo** (formerly Boloo), a SaaS platform for bol.com sellers with €2.5B+ in member sales and 20,000+ orders a day, I own the native iOS app and lead the migration of core business domains from a monolith to microservices, including moving 40M+ historical records while the system stayed in production.",
+    "Until November 2026 I was a senior engineer at **Zoloo** (formerly Boloo), a SaaS platform for bol.com sellers with €2.5B+ in member sales and 20,000+ orders a day. I owned the native iOS app and led the migration of core business domains from a monolith to microservices, including moving 40M+ historical records while the system stayed in production.",
     "Before that I led a customer-facing microservices portal at **Applus+**, and I built and launched **Syncflow**, an AI goal planner, as a solo founder.",
     "Right now I'm going deeper into **retrieval for RAG** and **LLM evaluation**, building the pieces in public and keeping a log of what I learn."
   ],
