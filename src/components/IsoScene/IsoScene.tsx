@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { SceneMotion } from '@/components/SceneMotion';
+
 import { cn } from '@/lib/utils';
 import { path, project } from '@/lib/iso';
 import type { IsoShape } from '@/lib/iso';
@@ -56,7 +58,7 @@ export const IsoScene = ({
   const [originX, originY] = origin;
 
   return (
-    <div
+    <SceneMotion
       className={cn('relative', className)}
       {...(hasLabels
         ? { 'aria-label': description, role: 'img' }
@@ -114,6 +116,6 @@ export const IsoScene = ({
             </span>
           );
         })}
-    </div>
+    </SceneMotion>
   );
 };

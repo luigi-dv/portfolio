@@ -110,6 +110,11 @@
   transition: none !important;
 }
 
+/* Set by SceneMotion while a scene is off screen */
+[data-paused] * {
+  animation-play-state: paused !important;
+}
+
 @layer components {
   .panel {
     @apply rounded-[28px] bg-card;
