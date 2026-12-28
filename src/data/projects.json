@@ -3,7 +3,7 @@
     {
       "title": "Invoicing out of the monolith",
       "context": "Zoloo",
-      "year": "2025–now",
+      "year": "2025–2026",
       "outcome": "Moved 40M+ invoices and credit notes into a new service with zero records lost, verified by counts, storage samples and side-by-side rendering, without a maintenance window.",
       "stack": ["Python", "FastAPI", "Celery", "RabbitMQ", "MySQL"],
       "private": true,
@@ -12,8 +12,8 @@
     {
       "title": "Zoloo for iOS",
       "context": "Zoloo",
-      "year": "2025–now",
-      "outcome": "Native app for bol.com sellers that I own end to end, live on the App Store with passkey sign-in, sales dashboards and an AI assistant.",
+      "year": "2026",
+      "outcome": "Native app for bol.com sellers that I owned end to end, live on the App Store with passkey sign-in, sales dashboards and an AI assistant.",
       "stack": ["Swift", "SwiftUI", "Passkeys"],
       "private": true,
       "href": "https://apps.apple.com/nl/app/zoloo/id1548700832"

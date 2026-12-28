@@ -28,7 +28,7 @@
       }
     ]
   },
-  "summary": "Senior full-stack engineer with 5+ years taking products from architecture to production across web, native iOS, Python backends and AWS/Azure cloud. At **Zoloo**, a SaaS platform for bol.com sellers (€2.5B+ in member sales, 20,000+ orders a day), I own the native iOS app and lead the move from a monolith to microservices, including 40M+ records migrated with zero data loss in production. As founder of **Ldvloper**, I designed, built and launched **Syncflow**, an AI goal planner on web and iOS with 1,200+ users, 21 of them paying.",
+  "summary": "Senior full-stack engineer with 5+ years taking products from architecture to production across web, native iOS, Python backends and AWS/Azure cloud. At **Zoloo**, a SaaS platform for bol.com sellers (€2.5B+ in member sales, 20,000+ orders a day), I owned the native iOS app and led the move from a monolith to microservices, including 40M+ records migrated with zero data loss in production. As founder of **Ldvloper**, I designed, built and launched **Syncflow**, an AI goal planner on web and iOS with 1,200+ users, 21 of them paying.",
   "experience": [
     {
       "company": "Zoloo (formerly Boloo)",
@@ -39,13 +39,13 @@
           "title": "Senior Software Engineer (Mobile & Full-Stack)",
           "note": "B2B contract via Ldvloper",
           "start": "2025-07",
-          "end": null,
+          "end": "2026-11",
           "bullets": [
-            "Lead the migration of core business domains from a monolith to microservices (Python, FastAPI, Celery, RabbitMQ, MySQL), moving **40M+ historical records with zero data loss** while the platform stayed live",
-            "Own the **native iOS app** (Swift/SwiftUI) end to end, live on the App Store, including passkey authentication, sales dashboards and an AI assistant",
+            "Led the migration of core business domains from a monolith to microservices (Python, FastAPI, Celery, RabbitMQ, MySQL), moving **40M+ historical records with zero data loss** while the platform stayed live",
+            "Owned the **native iOS app** (Swift/SwiftUI) end to end, live on the App Store, including passkey authentication, sales dashboards and an AI assistant",
             "Improved production reliability and data integrity through monitoring, incremental rollouts and fixes to long-standing concurrency issues",
-            "Ship features across the full stack: backend services, the React web dashboard and bol.com platform integrations",
-            "Maintain CI/CD and AWS infrastructure with GitLab CI; hardened platform security with rate limiting, a WAF and email authentication"
+            "Shipped features across the full stack: backend services, the React web dashboard and bol.com platform integrations",
+            "Maintained CI/CD and AWS infrastructure with GitLab CI; hardened platform security with rate limiting, a WAF and email authentication"
           ]
         },
         {

@@ -31,7 +31,7 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Maintenance window', value: 'None' },
     ],
     load: () => import('./invoicing-migration.mdx'),
-    period: '2025–now',
+    period: '2025–2026',
     role: 'Led the migration',
     slug: 'invoicing-migration',
     stack: ['Python', 'FastAPI', 'Celery', 'RabbitMQ', 'MySQL'],

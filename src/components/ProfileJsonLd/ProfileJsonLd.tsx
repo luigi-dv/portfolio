@@ -1,11 +1,10 @@
 import React from 'react';
 
 import { Profile } from '@/types/Profile';
-import { WorkItem } from '@/types/WorkItem';
 
 interface ProfileJsonLdProps {
   profile: Profile;
-  currentWork?: WorkItem;
+  employer: { name: string; href: string; role: string };
   education: { school: string; href: string }[];
   sameAs: string[];
 }
@@ -15,8 +14,8 @@ interface ProfileJsonLdProps {
  * person's accounts elsewhere.
  */
 export const ProfileJsonLd = ({
-  currentWork,
   education,
+  employer,
   profile,
   sameAs,
 }: ProfileJsonLdProps) => {
@@ -39,16 +38,16 @@ export const ProfileJsonLd = ({
     description: profile.headline,
     email: `mailto:${profile.email}`,
     image: new URL(profile.avatarUrl, profile.url).toString(),
-    jobTitle: currentWork?.roles[0]?.title,
+    jobTitle: employer.role,
     knowsAbout: profile.skills.flatMap((group) => group.items),
     knowsLanguage: profile.languages.map((language) => language.name),
     name: profile.name,
     sameAs,
     url: profile.url,
-    worksFor: currentWork && {
+    worksFor: {
       '@type': 'Organization',
-      name: currentWork.company,
-      url: currentWork.href,
+      name: employer.name,
+      url: employer.href,
     },
   };
   const data = {
