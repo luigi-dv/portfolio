@@ -1,7 +1,7 @@
 {
   "name": "Luigelo Davila",
   "initials": "LD",
-  "headline": "I design how data and automation reach your apps: fast, efficient and built around the people using them.",
+  "headline": "I change live systems without breaking them, and build AI that asks before it acts.",
   "availability": "Open to full-stack and mobile roles, remote in the EU or B2B.",
   "summary": [
     "I've spent 5 years taking software from architecture to production across web, mobile, backend and cloud.",
@@ -57,7 +57,6 @@
   "location": "Warsaw, Poland",
   "githubUrl": "https://github.com/luigi-dv",
   "linkedinUrl": "https://www.linkedin.com/in/luigelo-davila/",
-  "cvUrl": "/cv/Luigelo-Davila-CV.pdf",
   "skills": [
     {
       "label": "Frontend",
@@ -132,5 +131,19 @@
       "text": "Through Ldvloper, my software studio, I build web and native apps, migrate and scale platforms in the cloud, and run technical and security audits.",
       "subject": "Project enquiry"
     }
-  }
+  },
+  "proof": [
+    {
+      "value": "40M+",
+      "label": "records migrated live"
+    },
+    {
+      "value": "0",
+      "label": "records lost"
+    },
+    {
+      "value": "1,200+",
+      "label": "Syncflow users"
+    }
+  ]
 }

@@ -16,11 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       url: url(`/work/${study.slug}`),
     })),
-    {
-      changeFrequency: 'monthly',
+    ...['/about', '/ventures', '/research', '/cv'].map((path) => ({
+      changeFrequency: 'monthly' as const,
       lastModified,
       priority: 0.6,
-      url: url('/cv'),
-    },
+      url: url(path),
+    })),
   ];
 }

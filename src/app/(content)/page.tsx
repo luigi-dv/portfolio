@@ -1,21 +1,15 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 
 import { Chapter } from '@/components/Chapter';
 import { Section } from '@/components/Section';
-import { Ventures } from '@/components/Ventures';
 import { SkillField } from '@/components/SkillField';
-import { ProjectList } from '@/components/ProjectList';
 import { TrackedLink } from '@/components/TrackedLink';
-import { PersonJsonLd } from '@/components/PersonJsonLd';
+import { ProfileJsonLd } from '@/components/ProfileJsonLd';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
-import { RetrievalPipeline } from '@/components/RetrievalPipeline';
-import { ExperienceTimeline } from '@/components/ExperienceTimeline';
+import { ExperienceSummary } from '@/components/ExperienceSummary';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { CodeActivity, CodeActivitySkeleton } from '@/components/CodeActivity';
 
-import { getLabData } from '@/services/labService';
 import { getWorkData } from '@/services/workService';
-import { getProjects } from '@/services/projectService';
 import { getContactData } from '@/services/contactService';
 import { getProfileData } from '@/services/profileService';
 import { getVentureData } from '@/services/ventureService';
@@ -24,41 +18,45 @@ import { getTestimonialData } from '@/services/testimonialService';
 
 import type { Metadata } from 'next';
 
-import { renderInline } from '@/utilities/markdown';
-import { formatMonth, formatPeriod } from '@/utilities/date';
-import { ArrowUpRightIcon, DownloadIcon } from 'lucide-react';
-import { caseStudies, getCaseStudy, isPublished } from '@/content/case-studies';
+import Link from 'next/link';
+import { formatMonth } from '@/utilities/date';
+import { ArrowUpRightIcon } from 'lucide-react';
+import { caseStudies, isPublished } from '@/content/case-studies';
 
 // No openGraph here: it would replace the layout's, image included
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// Regenerate hourly (matches GITHUB_REVALIDATE) so GitHub activity stays fresh
-export const revalidate = 3600;
+/** The rest of the site, one door each */
+const DOORS = [
+  {
+    href: '/ventures',
+    text: 'Syncflow, an AI goal planner I built and launched on my own, and the studio behind it.',
+    title: 'Products',
+  },
+  {
+    href: '/research',
+    text: 'A search engine for papers, and a test of which AI models drop a right answer when you insist.',
+    title: 'AI research',
+  },
+  {
+    href: '/about',
+    text: 'How I work, every role in detail, skills, education and code activity.',
+    title: 'About me',
+  },
+];
 
 const Home = async () => {
-  const [
-    profile,
-    lab,
-    work,
-    projects,
-    ventures,
-    educationData,
-    contactData,
-    testimonialData,
-  ] = await Promise.all([
-    getProfileData(),
-    getLabData(),
-    getWorkData(),
-    getProjects(),
-    getVentureData(),
-    getEducationData(),
-    getContactData(),
-    getTestimonialData(),
-  ]);
-
-  const publishedStudies = caseStudies.filter(isPublished);
+  const [profile, work, ventures, educationData, contactData, testimonialData] =
+    await Promise.all([
+      getProfileData(),
+      getWorkData(),
+      getVentureData(),
+      getEducationData(),
+      getContactData(),
+      getTestimonialData(),
+    ]);
 
   const sameAs = Object.values(contactData?.contact.social ?? {})
     .map((social) => social.url)
@@ -66,7 +64,7 @@ const Home = async () => {
 
   return (
     <>
-      <PersonJsonLd
+      <ProfileJsonLd
         profile={profile}
         currentWork={work[0]}
         education={educationData.education}
@@ -97,6 +95,16 @@ const Home = async () => {
         <p className='mt-6 max-w-[36ch] text-xl font-light text-balance sm:text-2xl'>
           {profile.headline}
         </p>
+        <dl className='mt-9 flex flex-wrap justify-center gap-x-10 gap-y-5'>
+          {profile.proof.map((fact) => (
+            <div key={fact.label} className='flex flex-col-reverse gap-0.5'>
+              <dt className='text-sm text-soft'>{fact.label}</dt>
+              <dd className='font-display text-3xl font-light tracking-tight'>
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
         {profile.availability && (
           <p className='label mt-7 max-w-[44ch] text-balance text-soft'>
             [{profile.availability.replace(/\.$/, '')}]
@@ -137,87 +145,27 @@ const Home = async () => {
         </div>
       </header>
 
-      <Section id='about' title={`Based in ${profile.location}`}>
-        <div className='grid gap-x-12 gap-y-6 text-lg text-pretty text-soft md:grid-cols-2'>
-          {profile.summary.map((paragraph) => (
-            <p key={paragraph} className='rise border-t pt-5'>
-              {renderInline(paragraph)}
-            </p>
-          ))}
-        </div>
-      </Section>
-
       <Chapter
         stage={1}
         id='work'
         title='Selected work'
-        description="Two deep dives first, then more of what I've built. Most of it lives in private codebases, so I describe the result rather than link to the code."
+        description='Two deep dives into systems people depend on: what could go wrong, and how I made sure it did not.'
       >
         <div className='grid gap-5 md:grid-cols-2'>
-          {publishedStudies.map((study) => (
+          {caseStudies.filter(isPublished).map((study) => (
             <CaseStudyCard key={study.slug} study={study} />
           ))}
         </div>
-        <h3 className='title mb-7 mt-16'>More work</h3>
-        <ProjectList
-          projects={projects.filter((project) => !project.caseStudyHref)}
-        />
       </Chapter>
-      <Chapter
-        stage={2}
-        id='rag'
-        title='RAG and evaluation'
-        description='A model with retrieval is only as good as what it finds, so I started there: a search engine for research papers, built one stage at a time. Then the other half of the question, whether you can trust the answer.'
-      >
-        <RetrievalPipeline stages={lab.pipeline} />
-        <h3 className='title mb-7 mt-16'>The code</h3>
-        <ProjectList projects={lab.projects} />
-      </Chapter>
-      <Chapter
-        stage={3}
-        id='ventures'
-        title='Entrepreneurship'
-        description='I run my own studio and build products end to end. Syncflow plans the work, Autopilot does the steps you allow, and a harness of checks and reviews keeps the agents that build it in line.'
-      >
-        <Ventures ventures={ventures} />
-      </Chapter>
-      <Section id='how-i-work' title='How I work'>
-        <ul className='grid gap-x-12 gap-y-9 md:grid-cols-2'>
-          {profile.principles.map((principle) => (
-            <li
-              key={principle.title}
-              className='rise space-y-2.5 border-t pt-5'
-            >
-              <h3 className='subtitle'>{principle.title}</h3>
 
-              <p className='text-pretty text-soft'>{principle.text}</p>
-
-              {principle.steps && (
-                <ol className='list-decimal space-y-1.5 pl-5 text-soft marker:text-primary'>
-                  {principle.steps.map((step) => (
-                    <li key={step} className='text-pretty'>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-              )}
-
-              {principle.caseStudy && getCaseStudy(principle.caseStudy) && (
-                <TrackedLink
-                  href={`/work/${principle.caseStudy}`}
-                  event='Case study open'
-                  eventData={{ location: 'how-i-work' }}
-                  className='go'
-                >
-                  {principle.linkLabel ?? 'Read the case study'}
-
-                  <ArrowUpRightIcon aria-hidden='true' />
-                </TrackedLink>
-              )}
-            </li>
-          ))}
-        </ul>
+      <Section id='experience' title='Experience' className='pt-24 sm:pt-32'>
+        <ExperienceSummary work={work} />
+        <Link href='/about#experience' className='go mt-6'>
+          Every role in detail
+          <ArrowUpRightIcon aria-hidden='true' />
+        </Link>
       </Section>
+
       <Section id='testimonials' title='What colleagues say'>
         <div className='grid gap-5 md:grid-cols-3'>
           {testimonialData.testimonials.map((testimonial) => (
@@ -252,92 +200,32 @@ const Home = async () => {
         </a>
       </Section>
 
-      <Section id='experience' title='Experience'>
-        <ExperienceTimeline work={work} />
-      </Section>
-      <Section
-        id='activity'
-        title='Code activity'
-        description='My GitHub contributions over the past year, including private repositories. Counts only; no private code is shown.'
-      >
-        <Suspense fallback={<CodeActivitySkeleton />}>
-          <CodeActivity profileUrl={profile.githubUrl} />
-        </Suspense>
-      </Section>
-      <Section id='skills' title='Skills'>
-        <dl className='grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3'>
-          {profile.skills.map((group) => (
-            <div key={group.label} className='rise border-t pt-5'>
-              <dt className='subtitle'>{group.label}</dt>
-              <dd className='mt-2 text-pretty text-soft'>
-                {group.items.join(', ')}
-              </dd>
-            </div>
-          ))}
-          <div className='rise border-t pt-5'>
-            <dt className='subtitle'>Languages</dt>
-            <dd className='mt-2 text-pretty text-soft'>
-              {profile.languages
-                .map((language) => `${language.name} (${language.level})`)
-                .join(', ')}
-            </dd>
-          </div>
-        </dl>
-      </Section>
-      <Section id='education' title='Education'>
-        <ul className='space-y-4'>
-          {educationData.education.map((education) => (
-            <li key={education.school} className='flex items-center gap-3'>
-              <Avatar className='size-10 border bg-white'>
-                <AvatarImage
-                  src={education.logoUrl}
-                  alt=''
-                  className='object-contain'
-                />
-                <AvatarFallback>{education.school[0]}</AvatarFallback>
-              </Avatar>
-              <div className='flex-1'>
-                <h3 className='text-lg leading-tight'>
-                  <a
-                    href={education.href}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='hover:text-primary'
-                  >
-                    {education.school}
-                  </a>
-                </h3>
-                <p className='text-sm text-muted-foreground'>
-                  {education.degree}
-                </p>
-              </div>
-              <p className='label hidden sm:block text-muted-foreground'>
-                {formatPeriod(education.start, education.end)}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <h3 className='subtitle mb-4 mt-10'>Certifications</h3>
-        <ul>
-          {educationData.certifications.map((certification) => (
+      <Section id='more' title='More'>
+        <ul className='grid gap-5 md:grid-cols-3'>
+          {DOORS.map((door) => (
             <li
-              key={certification.name}
-              className='flex items-baseline justify-between gap-6 border-t py-3'
+              key={door.href}
+              className='panel rise group relative flex flex-col p-6 transition-colors hover:bg-[#0e1528] sm:p-7'
             >
-              <span>
-                {certification.name}
-                <span className='text-muted-foreground'>
-                  , {certification.issuer}
-                </span>
-              </span>
-              <span className='label text-muted-foreground'>
-                {certification.year}
-              </span>
+              <h3 className='subtitle'>
+                <Link
+                  href={door.href}
+                  className='after:absolute after:inset-0 after:rounded-[28px]'
+                >
+                  {door.title}
+                </Link>
+              </h3>
+              <p className='mt-3 flex-1 text-pretty text-soft'>{door.text}</p>
+              <ArrowUpRightIcon
+                className='mt-6 size-4 transition-transform duration-200 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]'
+                aria-hidden='true'
+              />
             </li>
           ))}
         </ul>
       </Section>
-      <div data-stage='4'>
+
+      <div data-stage='0'>
         <Section
           id='contact'
           title='Get in touch'
@@ -358,16 +246,6 @@ const Home = async () => {
                 >
                   Email me
                   <ArrowUpRightIcon aria-hidden='true' />
-                </TrackedLink>
-                <TrackedLink
-                  event='CV download'
-                  eventData={{ location: 'contact' }}
-                  href={profile.cvUrl}
-                  download
-                  className='go'
-                >
-                  Download CV
-                  <DownloadIcon aria-hidden='true' />
                 </TrackedLink>
               </div>
             </div>

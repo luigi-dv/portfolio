@@ -1,1 +1,0 @@
-export { PersonJsonLd } from './PersonJsonLd';
