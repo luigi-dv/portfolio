@@ -12,6 +12,10 @@ publish = false
 name = "firewall_game"
 path = "rust/firewall.rs"
 
+[[bin]]
+name = "firewall"
+path = "api/firewall.rs"
+
 [dependencies]
 getrandom = { version = "0.3", features = ["std"] }
 http-body-util = "0.1"
