@@ -1,0 +1,28 @@
+# The one piece of server code on this site: the game API in api/firewall.rs.
+# Vercel builds each [[bin]] into a function; the rules live in the library so
+# they can be tested without a server.
+[package]
+name = "portfolio-api"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+name = "firewall_game"
+path = "rust/firewall.rs"
+
+[dependencies]
+getrandom = { version = "0.3", features = ["std"] }
+http-body-util = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+vercel_runtime = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
