@@ -8,7 +8,7 @@ CONTENT
 
 The content is not covered by the MIT License; all rights are reserved.
 This includes the texts and case studies (src/content and src/data), the
-images (public/images), the CV (public/cv and src/data/cv.json) and any
+images (public/images), the CV (src/data/cv.json) and any
 other personal data, branding or copy on the site. It may not be copied,
 republished or reused without written permission from Luigelo Davila.
 

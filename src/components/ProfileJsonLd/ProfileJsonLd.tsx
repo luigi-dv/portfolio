@@ -3,7 +3,7 @@ import React from 'react';
 import { Profile } from '@/types/Profile';
 import { WorkItem } from '@/types/WorkItem';
 
-interface PersonJsonLdProps {
+interface ProfileJsonLdProps {
   profile: Profile;
   currentWork?: WorkItem;
   education: { school: string; href: string }[];
@@ -11,25 +11,26 @@ interface PersonJsonLdProps {
 }
 
 /**
- * schema.org Person data so search engines can show a rich profile result.
+ * schema.org profile data, so search engines connect this site with the same
+ * person's accounts elsewhere.
  */
-export const PersonJsonLd = ({
+export const ProfileJsonLd = ({
   currentWork,
   education,
   profile,
   sameAs,
-}: PersonJsonLdProps) => {
+}: ProfileJsonLdProps) => {
   const [locality, country] = profile.location
     .split(',')
     .map((part) => part.trim());
-  const data = {
-    '@context': 'https://schema.org',
+  const person = {
     '@type': 'Person',
     address: {
       '@type': 'PostalAddress',
       addressCountry: country,
       addressLocality: locality,
     },
+    alternateName: ['Luigi Davila', 'luigi-dv'],
     alumniOf: education.map((item) => ({
       '@type': 'CollegeOrUniversity',
       name: item.school,
@@ -49,6 +50,12 @@ export const PersonJsonLd = ({
       name: currentWork.company,
       url: currentWork.href,
     },
+  };
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: person,
+    url: profile.url,
   };
 
   return (

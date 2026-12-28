@@ -9,6 +9,7 @@ import {
   NotebookIcon,
   RocketIcon,
   SearchIcon,
+  UserIcon,
 } from 'lucide-react';
 
 export const iconMap: Record<
@@ -24,6 +25,7 @@ export const iconMap: Record<
   notebook: (props) => <NotebookIcon {...props} />,
   rocket: (props) => <RocketIcon {...props} />,
   search: (props) => <SearchIcon {...props} />,
+  user: (props) => <UserIcon {...props} />,
   x: (props) => <Icons.x {...props} />,
   youtube: (props) => <Icons.youtube {...props} />,
 };

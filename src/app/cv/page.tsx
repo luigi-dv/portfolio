@@ -11,8 +11,8 @@ import type { Metadata } from 'next';
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowLeftIcon } from 'lucide-react';
 import { renderInline } from '@/utilities/markdown';
-import { ArrowLeftIcon, DownloadIcon } from 'lucide-react';
 import { formatMonth, formatPeriod } from '@/utilities/date';
 
 export const metadata: Metadata = {
@@ -40,14 +40,10 @@ const CvSection = ({
   </section>
 );
 
-/**
- * Print-ready CV. `npm run cv:export` prints this page to
- * `public/cv/<fileName>` with headless Chrome.
- */
+/** The CV as a page, laid out to print cleanly on A4. */
 export default async function CvPage() {
   const cv = await getCvData();
   const { basics } = cv;
-  const pdfUrl = `/cv/${cv.meta.fileName}`;
 
   return (
     <div className='light min-h-screen bg-muted text-foreground py-6 sm:py-10 print:bg-white print:p-0'>
@@ -62,14 +58,6 @@ export default async function CvPage() {
           <ArrowLeftIcon className='size-3.5' aria-hidden='true' />
           Back to portfolio
         </Link>
-        <a
-          href={pdfUrl}
-          download
-          className={cn(buttonVariants({ size: 'sm' }), 'gap-1.5')}
-        >
-          <DownloadIcon className='size-3.5' aria-hidden='true' />
-          Download PDF
-        </a>
       </nav>
 
       <article className='mx-auto w-full max-w-[210mm] bg-background px-6 py-8 text-[9.5pt] leading-[1.45] shadow-sm sm:px-[16mm] sm:py-[14mm] print:max-w-none print:p-0 print:shadow-none'>

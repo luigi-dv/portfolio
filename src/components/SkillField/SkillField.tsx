@@ -29,17 +29,18 @@ const createProgram = (gl: WebGLRenderingContext) => {
  */
 const readScroll = () => {
   const height = window.innerHeight;
-  let stage = 0;
+  let stage: number | null = null;
   let strength = 0.16;
   document.querySelectorAll<HTMLElement>('[data-stage]').forEach((element) => {
     const { bottom, top } = element.getBoundingClientRect();
-    if (element.dataset.stage !== '0') {
-      stage += clamp((height * 0.95 - top) / (height * 0.7));
-    }
+    const next = Number(element.dataset.stage);
+    // The first element sets the shape; each later one moves towards its own
+    stage ??= next;
+    stage += (next - stage) * clamp((height * 0.95 - top) / (height * 0.7));
     const visible = Math.min(bottom, height) - Math.max(top, 0);
     strength = Math.max(strength, clamp(visible / (height * 0.55)));
   });
-  return { stage, strength };
+  return { stage: stage ?? 0, strength };
 };
 
 /**

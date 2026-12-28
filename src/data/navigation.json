@@ -1,7 +1,7 @@
 {
   "navbar": [
     {
-      "href": "/#top",
+      "href": "/",
       "icon": "home",
       "label": "Home"
     },
@@ -11,19 +11,19 @@
       "label": "Selected work"
     },
     {
-      "href": "/#rag",
-      "icon": "search",
-      "label": "RAG & evaluation"
-    },
-    {
-      "href": "/#ventures",
+      "href": "/ventures",
       "icon": "rocket",
-      "label": "Ldvloper & Syncflow"
+      "label": "Products and studio"
     },
     {
-      "href": "/#experience",
-      "icon": "briefcase",
-      "label": "Experience"
+      "href": "/research",
+      "icon": "search",
+      "label": "AI research"
+    },
+    {
+      "href": "/about",
+      "icon": "user",
+      "label": "About me"
     }
   ]
 }

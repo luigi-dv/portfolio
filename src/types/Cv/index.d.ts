@@ -10,8 +10,6 @@ export interface CvExperience {
 
 export interface Cv {
   meta: {
-    fileName: string;
-    pageLimit: number;
     showPhoto: boolean;
     /** `YYYY-MM`, shown on the CV so recruiters can see it is current */
     updated: string;
