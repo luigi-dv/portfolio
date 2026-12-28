@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { SceneMotion } from '@/components/SceneMotion';
+
 import { cn } from '@/lib/utils';
 
 /** Shared building blocks for case study architecture diagrams. */
@@ -135,7 +137,7 @@ export const DiagramFigure = ({
 
   return (
     <figure className='not-prose my-8 space-y-3'>
-      <div className='-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0'>
+      <SceneMotion className='-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0'>
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className='h-auto w-full min-w-[640px] sm:min-w-0'
@@ -158,7 +160,7 @@ export const DiagramFigure = ({
           </defs>
           {children}
         </svg>
-      </div>
+      </SceneMotion>
       <figcaption className='text-xs text-muted-foreground text-pretty'>
         {caption}
       </figcaption>

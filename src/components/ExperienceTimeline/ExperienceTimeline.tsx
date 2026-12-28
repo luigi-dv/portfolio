@@ -2,7 +2,7 @@
 
 import React, { useId, useState } from 'react';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { RoundImage } from '@/components/RoundImage';
 
 import { cn } from '@/lib/utils';
 
@@ -98,10 +98,11 @@ export const ExperienceTimeline = ({ work }: { work: WorkItem[] }) => (
         className='rise grid gap-x-12 border-t py-8 md:grid-cols-[1fr_1.9fr]'
       >
         <div className='flex items-center gap-4 self-start'>
-          <Avatar className='size-12 bg-white'>
-            <AvatarImage src={item.logoUrl} alt='' className='object-contain' />
-            <AvatarFallback>{item.company[0]}</AvatarFallback>
-          </Avatar>
+          <RoundImage
+            src={item.logoUrl}
+            size={48}
+            className='size-12 bg-white'
+          />
           <div>
             <h3 className='subtitle'>
               <a

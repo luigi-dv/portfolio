@@ -2,26 +2,10 @@
 
 import React, { useEffect, useRef } from 'react';
 
-import { fragmentShader, vertexShader } from './shaders';
-import { buildLines, buildShapes, POINTS } from './shapes';
+import type { FieldMessage } from './field.worker';
+import type { FieldInput, FieldUpdate } from './renderer';
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
-
-const createProgram = (gl: WebGLRenderingContext) => {
-  const program = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertexShader],
-    [gl.FRAGMENT_SHADER, fragmentShader],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
-};
 
 /**
  * Reads the scroll position against every `[data-stage]` element: which shape
@@ -43,143 +27,131 @@ const readScroll = () => {
   return { stage: stage ?? 0, strength };
 };
 
+interface Field {
+  stop: () => void;
+  update: (update: FieldUpdate) => void;
+}
+
+/** Draws in a worker, so the scene never holds up scrolling or clicks */
+const startInWorker = (canvas: HTMLCanvasElement, input: FieldInput): Field => {
+  const worker = new Worker(new URL('./field.worker.ts', import.meta.url));
+  const send = (message: FieldMessage, transfer: Transferable[] = []) =>
+    worker.postMessage(message, transfer);
+  const offscreen = canvas.transferControlToOffscreen();
+  send({ canvas: offscreen, input }, [offscreen]);
+  return {
+    stop: () => worker.terminate(),
+    update: (update) => send({ update }),
+  };
+};
+
+/** For browsers that cannot hand a canvas to a worker */
+const startOnPage = (canvas: HTMLCanvasElement, input: FieldInput): Field => {
+  let renderer: Field | null = null;
+  let isStopped = false;
+  import('./renderer').then(({ createRenderer }) => {
+    if (!isStopped) renderer = createRenderer(canvas, input);
+  });
+  return {
+    stop: () => {
+      isStopped = true;
+      renderer?.stop();
+    },
+    update: (update) => {
+      if (renderer) renderer.update(update);
+      else Object.assign(input, update);
+    },
+  };
+};
+
 /**
  * One set of points that rearranges into each skill as you scroll: a valley,
  * a monolith splitting into services, a search space, and the harness loop.
  * Purely decorative; without WebGL the page is simply black.
  */
 export const SkillField = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const gl = canvas?.getContext('webgl', {
-      antialias: true,
-      powerPreference: 'low-power',
-    });
-    const program = gl && createProgram(gl);
-    if (!canvas || !gl || !program) return;
-
-    gl.useProgram(program);
-    Object.entries(buildShapes()).forEach(([name, data]) => {
-      const location = gl.getAttribLocation(program, name);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(
-        location,
-        data.length / POINTS,
-        gl.FLOAT,
-        false,
-        0,
-        0
-      );
-    });
-    const lines = buildLines();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, lines, gl.STATIC_DRAW);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
-
-    const uniform = (name: string, ...values: number[]) => {
-      const location = gl.getUniformLocation(program, name);
-      if (values.length === 2) gl.uniform2f(location, values[0], values[1]);
-      else gl.uniform1f(location, values[0]);
-    };
+    const host = hostRef.current;
+    if (!host) return;
+    // A canvas can be handed over only once, so every start gets a new one
+    const canvas = document.createElement('canvas');
+    canvas.className = 'size-full';
+    host.append(canvas);
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const isStill = () =>
-      reduced.matches || document.documentElement.dataset.motion === 'off';
+    const readSize = () => {
+      const ratio = Math.min(window.devicePixelRatio, 1.5);
+      return {
+        height: Math.round(host.clientHeight * ratio),
+        width: Math.round(host.clientWidth * ratio),
+      };
+    };
+    const readMotion = () => ({
+      isHidden: document.hidden,
+      isStill:
+        reduced.matches || document.documentElement.dataset.motion === 'off',
+    });
+
+    const input = {
+      ...readScroll(),
+      ...readSize(),
+      ...readMotion(),
+      pointerX: 0,
+      pointerY: 0,
+    };
+    const start =
+      'transferControlToOffscreen' in canvas ? startInWorker : startOnPage;
+    const field = start(canvas, input);
 
     let frame = 0;
-    let time = 8;
-    let last = 0;
-    let shown = readScroll();
-    const pointer = { x: 0, y: 0 };
-    const eased = { x: 0, y: 0 };
-
-    const draw = (now: number) => {
-      frame = 0;
-      const still = isStill();
-      const delta = last ? Math.min((now - last) / 1000, 0.05) : 0;
-      last = now;
-      const target = readScroll();
-      if (still) {
-        // No travel between shapes: show the nearest one, at rest
-        shown = { ...target, stage: Math.round(target.stage) };
-      } else {
-        time += delta;
-        const ease = 1 - Math.exp(-delta * 6);
-        shown.stage += (target.stage - shown.stage) * ease;
-        shown.strength += (target.strength - shown.strength) * ease;
-        eased.x += (pointer.x - eased.x) * ease;
-        eased.y += (pointer.y - eased.y) * ease;
-      }
-
-      const aspect = canvas.width / canvas.height;
-      const isWide = aspect > 1.1;
-      uniform('stage', shown.stage);
-      uniform('strength', shown.strength);
-      uniform('time', time);
-      uniform('aspect', aspect);
-      uniform('pointer', eased.x, eased.y);
-      // Beside the heading on wide screens, above it on narrow ones
-      if (isWide) uniform('shift', Math.min(aspect * 0.42, 0.85), 0.05);
-      else uniform('shift', 0, 0.38);
-      const scale = isWide ? 2 : Math.max(aspect * 2.1, 0.9);
-      uniform('scale', scale);
-
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      uniform('lines', 1);
-      if (shown.stage < 1 || shown.stage > 3) {
-        gl.drawElements(gl.LINES, lines.length, gl.UNSIGNED_SHORT, 0);
-      }
-      uniform('lines', 0);
-      gl.drawArrays(gl.POINTS, 0, POINTS);
-      if (!still && !document.hidden) request();
+    const scroll = () => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0;
+        field.update(readScroll());
+      });
     };
-
-    const request = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
-    const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio, 1.5);
-      canvas.width = canvas.clientWidth * ratio;
-      canvas.height = canvas.clientHeight * ratio;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      request();
-    };
+    const resize = () => field.update({ ...readSize(), ...readScroll() });
+    const motion = () => field.update(readMotion());
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
-      pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-      pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
+      field.update({
+        pointerX: (event.clientX / window.innerWidth) * 2 - 1,
+        pointerY: (event.clientY / window.innerHeight) * 2 - 1,
+      });
     };
 
-    resize();
-    const motionChange = new MutationObserver(request);
+    const motionChange = new MutationObserver(motion);
     motionChange.observe(document.documentElement, {
       attributeFilter: ['data-motion'],
     });
-    reduced.addEventListener('change', request);
-    document.addEventListener('visibilitychange', request);
-    window.addEventListener('scroll', request, { passive: true });
+    // Opening a section moves everything below it without a scroll
+    const layoutChange = new ResizeObserver(scroll);
+    layoutChange.observe(document.body);
+    reduced.addEventListener('change', motion);
+    document.addEventListener('visibilitychange', motion);
+    window.addEventListener('scroll', scroll, { passive: true });
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', move, { passive: true });
 
     return () => {
       cancelAnimationFrame(frame);
       motionChange.disconnect();
-      reduced.removeEventListener('change', request);
-      document.removeEventListener('visibilitychange', request);
-      window.removeEventListener('scroll', request);
+      layoutChange.disconnect();
+      reduced.removeEventListener('change', motion);
+      document.removeEventListener('visibilitychange', motion);
+      window.removeEventListener('scroll', scroll);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', move);
+      field.stop();
+      canvas.remove();
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
+      ref={hostRef}
       aria-hidden='true'
       className='pointer-events-none fixed inset-0 -z-10 h-lvh w-full'
     />

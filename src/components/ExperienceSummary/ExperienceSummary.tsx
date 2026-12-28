@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { RoundImage } from '@/components/RoundImage';
 
 import { WorkItem } from '@/types/WorkItem';
 
@@ -16,10 +16,7 @@ export const ExperienceSummary = ({ work }: { work: WorkItem[] }) => (
   <ol>
     {work.map(({ company, logoUrl, roles }) => (
       <li key={company} className='rise flex items-center gap-4 border-t py-4'>
-        <Avatar className='size-10 bg-white'>
-          <AvatarImage src={logoUrl} alt='' className='object-contain' />
-          <AvatarFallback>{company[0]}</AvatarFallback>
-        </Avatar>
+        <RoundImage src={logoUrl} size={40} className='size-10 bg-white' />
         <div className='flex-1 md:grid md:grid-cols-2 md:items-baseline md:gap-6'>
           <h3 className='text-lg leading-snug'>{company}</h3>
           <p className='text-soft max-md:text-sm'>{roles[0].title}</p>

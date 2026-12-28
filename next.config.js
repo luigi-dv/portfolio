@@ -47,6 +47,7 @@ const nextConfig = {
   async headers() {
     return [{ headers: securityHeaders, source: '/:path*' }];
   },
+  images: { formats: ['image/avif', 'image/webp'] },
   poweredByHeader: false,
 };
 

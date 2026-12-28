@@ -3,11 +3,11 @@ import React from 'react';
 import { Chapter } from '@/components/Chapter';
 import { Section } from '@/components/Section';
 import { SkillField } from '@/components/SkillField';
+import { RoundImage } from '@/components/RoundImage';
 import { TrackedLink } from '@/components/TrackedLink';
 import { ProfileJsonLd } from '@/components/ProfileJsonLd';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
 import { ExperienceSummary } from '@/components/ExperienceSummary';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 import { getWorkData } from '@/services/workService';
 import { getContactData } from '@/services/contactService';
@@ -82,15 +82,13 @@ const Home = async () => {
           className='absolute -inset-x-5 inset-y-0 -z-10 sm:-inset-x-8 bg-[radial-gradient(ellipse_620px_440px_at_50%_48%,rgb(0_0_0/.8),rgb(0_0_0/.55)_60%,transparent)]'
           aria-hidden='true'
         />
-        <Avatar className='size-24 sm:size-28'>
-          <AvatarImage
-            alt={profile.name}
-            src={profile.avatarUrl}
-            height={112}
-            width={112}
-          />
-          <AvatarFallback>{profile.initials}</AvatarFallback>
-        </Avatar>
+        <RoundImage
+          src={profile.avatarUrl}
+          alt={profile.name}
+          size={112}
+          isFirst
+          className='size-24 sm:size-28'
+        />
         <h1 className='mt-7 font-display text-[clamp(2.75rem,7vw,5.25rem)] font-light leading-[1.04] tracking-[-0.035em]'>
           {profile.name}
         </h1>

@@ -3,10 +3,10 @@ import React, { Suspense } from 'react';
 import { Section } from '@/components/Section';
 import { PageHeader } from '@/components/PageHeader';
 import { SkillField } from '@/components/SkillField';
+import { RoundImage } from '@/components/RoundImage';
 import { ProjectList } from '@/components/ProjectList';
 import { TrackedLink } from '@/components/TrackedLink';
 import { ExperienceTimeline } from '@/components/ExperienceTimeline';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { CodeActivity, CodeActivitySkeleton } from '@/components/CodeActivity';
 
 import { pageMetadata } from '@/lib/metadata';
@@ -131,14 +131,11 @@ export default async function AboutPage() {
         <ul className='space-y-4'>
           {educationData.education.map((education) => (
             <li key={education.school} className='flex items-center gap-3'>
-              <Avatar className='size-10 border bg-white'>
-                <AvatarImage
-                  src={education.logoUrl}
-                  alt=''
-                  className='object-contain'
-                />
-                <AvatarFallback>{education.school[0]}</AvatarFallback>
-              </Avatar>
+              <RoundImage
+                src={education.logoUrl}
+                size={40}
+                className='size-10 border bg-white'
+              />
               <div className='flex-1'>
                 <h3 className='text-lg leading-tight'>
                   <a
