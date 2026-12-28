@@ -22,10 +22,17 @@ import { getVentureData } from '@/services/ventureService';
 import { getEducationData } from '@/services/educationService';
 import { getTestimonialData } from '@/services/testimonialService';
 
+import type { Metadata } from 'next';
+
 import { renderInline } from '@/utilities/markdown';
 import { formatMonth, formatPeriod } from '@/utilities/date';
 import { ArrowUpRightIcon, DownloadIcon } from 'lucide-react';
 import { caseStudies, getCaseStudy, isPublished } from '@/content/case-studies';
+
+// No openGraph here: it would replace the layout's, image included
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 // Regenerate hourly (matches GITHUB_REVALIDATE) so GitHub activity stays fresh
 export const revalidate = 3600;

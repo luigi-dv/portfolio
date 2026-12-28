@@ -1,3 +1,5 @@
+import type { CaseArt } from '@/lib/social-card/scenes';
+
 import type { MDXContent } from 'mdx/types';
 
 import { getActiveLink } from './links';
@@ -15,6 +17,8 @@ export interface SharedStudy {
   /** Shown under the title instead of a company name */
   byline: string;
   stack: string[];
+  /** Scene on the share card */
+  art: CaseArt;
   /** Key facts shown above the write-up */
   facts: { label: string; value: string; illustrative?: boolean }[];
   load: () => Promise<{ default: MDXContent }>;
@@ -22,6 +26,7 @@ export interface SharedStudy {
 
 export const sharedStudies: Record<string, SharedStudy> = {
   'native-ios': {
+    art: 'nativeIos',
     byline:
       'An e-commerce analytics platform and Syncflow, 2026. Sole iOS engineer on both.',
     facts: [

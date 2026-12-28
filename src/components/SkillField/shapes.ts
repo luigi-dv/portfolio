@@ -3,7 +3,7 @@
  * the same set can rearrange from one skill to the next as you scroll.
  */
 export const COLUMNS = 220;
-const ROWS = 84;
+export const ROWS = 84;
 export const POINTS = COLUMNS * ROWS;
 
 type Vec3 = [number, number, number];
@@ -21,7 +21,7 @@ const ridge = (x: number, z: number) =>
   Math.sin(x * 11 - z * 7.3) * 0.04;
 
 /** A valley at night: low in the middle, ridges on both sides */
-const terrain = (index: number): Vec3 => {
+export const terrain = (index: number): Vec3 => {
   const x = ((index % COLUMNS) / (COLUMNS - 1) - 0.5) * 11;
   const z = (Math.floor(index / COLUMNS) / (ROWS - 1)) * 7 - 1.7;
   const side = Math.max(0, Math.abs(x + Math.sin(z * 0.8) * 0.5) - 0.7);

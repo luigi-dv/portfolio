@@ -3,6 +3,7 @@ import React from 'react';
 import { buttonVariants } from '@/components/ui/button';
 
 import { cn } from '@/lib/utils';
+import { pageMetadata } from '@/lib/metadata';
 
 import { getCvData } from '@/services/cvService';
 
@@ -15,7 +16,12 @@ import { ArrowLeftIcon, DownloadIcon } from 'lucide-react';
 import { formatMonth, formatPeriod } from '@/utilities/date';
 
 export const metadata: Metadata = {
-  description: 'CV of Luigelo Davila, senior full-stack engineer.',
+  ...pageMetadata({
+    description:
+      'Senior full-stack engineer across web, native iOS, backend and cloud. Experience, skills, education and languages.',
+    path: '/cv',
+    title: 'CV of Luigelo Davila, senior full-stack engineer',
+  }),
   title: 'CV | Luigelo Davila',
 };
 
