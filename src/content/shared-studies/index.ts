@@ -1,4 +1,4 @@
-import type { CaseArt } from '@/lib/social-card/scenes';
+import type { CaseArt } from '@/lib/iso/scenes';
 
 import type { MDXContent } from 'mdx/types';
 
@@ -17,7 +17,7 @@ export interface SharedStudy {
   /** Shown under the title instead of a company name */
   byline: string;
   stack: string[];
-  /** Scene on the share card */
+  /** Isometric scene, on the page and on the share card */
   art: CaseArt;
   /** Key facts shown above the write-up */
   facts: { label: string; value: string; illustrative?: boolean }[];

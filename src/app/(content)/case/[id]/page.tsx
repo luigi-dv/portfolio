@@ -66,6 +66,7 @@ export default async function SharedCasePage({ params }: SharedCasePageProps) {
 
       <CaseStudyArticle
         title={study.title}
+        art={study.art}
         byline={study.byline}
         facts={study.facts}
         stack={study.stack}

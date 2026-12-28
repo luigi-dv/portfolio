@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { IsoScene } from '@/components/IsoScene';
 import { TrackedLink } from '@/components/TrackedLink';
 
 import { ArrowUpRightIcon } from 'lucide-react';
@@ -15,6 +16,7 @@ export const CaseStudyCard = ({
   study: Omit<CaseStudy, 'load'>;
 }) => (
   <article className='panel rise group relative flex flex-col p-6 transition-colors hover:bg-[#0e1528] sm:p-8'>
+    <IsoScene art={study.art} className='mx-auto mb-6 max-w-[400px]' />
     <p className='label text-muted-foreground'>
       {study.company}, {study.period}
     </p>
