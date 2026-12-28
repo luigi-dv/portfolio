@@ -68,15 +68,24 @@ export const Box = ({
 );
 
 export const Arrow = ({ d, dashed }: { d: string; dashed?: boolean }) => (
-  <path
-    d={d}
-    fill='none'
-    markerEnd={`url(#${MARKER_ID})`}
-    className={cn(
-      'stroke-muted-foreground stroke-[1.25]',
-      dashed && '[stroke-dasharray:4_3]'
-    )}
-  />
+  <>
+    <path
+      d={d}
+      fill='none'
+      markerEnd={`url(#${MARKER_ID})`}
+      className={cn(
+        'stroke-muted-foreground stroke-[1.25]',
+        dashed && '[stroke-dasharray:4_3]'
+      )}
+    />
+    {/* A light that travels along the arrow, hidden when motion is off */}
+    <path
+      d={d}
+      fill='none'
+      pathLength={100}
+      className='diagram-pulse stroke-primary stroke-[2.5]'
+    />
+  </>
 );
 
 export const Label = ({
