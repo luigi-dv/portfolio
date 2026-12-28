@@ -3,7 +3,7 @@
     "fileName": "Luigelo-Davila-CV.pdf",
     "pageLimit": 2,
     "showPhoto": true,
-    "updated": "2026-10"
+    "updated": "2026-12"
   },
   "basics": {
     "name": "Luigelo Davila",
@@ -183,8 +183,15 @@
       ]
     },
     {
-      "label": "AI",
-      "items": ["LLM integration (Claude, OpenAI, Groq)", "Agentic workflows"]
+      "label": "AI & retrieval",
+      "items": [
+        "LLM integration (Claude, OpenAI, Groq)",
+        "Agentic workflows",
+        "MCP servers",
+        "Embeddings",
+        "pgvector",
+        "LLM evaluation"
+      ]
     },
     {
       "label": "Practices",

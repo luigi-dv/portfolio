@@ -6,12 +6,9 @@ import { Project } from '@/types/Project';
 
 import { getCaseStudy } from '@/content/case-studies';
 
-/**
- * Featured projects, enriched with live GitHub data when a public repo is set.
- */
-export const getProjects = async () => {
-  const projects = projectData.projects as Project[];
-  return Promise.all(
+/** Adds the case study link and live GitHub data when a public repo is set. */
+export const withRepositories = (projects: Project[]) =>
+  Promise.all(
     projects.map(async (project) => ({
       ...project,
       // Only link case studies that are published (or drafts in development)
@@ -22,4 +19,6 @@ export const getProjects = async () => {
       repository: project.repo ? await getRepository(project.repo) : null,
     }))
   );
-};
+
+export const getProjects = async () =>
+  withRepositories(projectData.projects as Project[]);

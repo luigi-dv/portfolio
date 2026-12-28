@@ -14,7 +14,7 @@
       },
       {
         "title": "Products",
-        "text": "Syncflow, designed, built and launched in-house."
+        "text": "Syncflow, designed, built and launched in-house, and Syncflow Steady, coming soon."
       },
       {
         "title": "Security reviews",
@@ -56,7 +56,62 @@
         "**Autopilot**, an agentic assistant with mandatory approval gates and shadow-mode testing before actions run",
         "Near-zero infrastructure cost by design on Vercel; payments through Apple and Stripe"
       ],
-      "stack": ["Swift/SwiftUI", "TypeScript", "Vercel", "Stripe", "LLM APIs"]
+      "stack": [
+        "Swift/SwiftUI",
+        "TypeScript",
+        "Vercel",
+        "MCP",
+        "Stripe",
+        "LLM APIs"
+      ],
+      "systems": [
+        {
+          "title": "The automation",
+          "text": "Autopilot takes on the steps you allow. Each one goes through the same path, and nothing is marked as done without you.",
+          "steps": [
+            "Classify the step",
+            "Evaluate your rules",
+            "Apply 7 guardrails",
+            "Run in the cloud or on your machine",
+            "Wait for your approval"
+          ],
+          "waitsAt": "Wait for your approval"
+        },
+        {
+          "title": "The harness behind it",
+          "text": "I built Autopilot with parallel AI coding agents. The harness is the loop around them that checks every change, whether an agent wrote it or I did.",
+          "steps": [
+            "I write the spec",
+            "Agents answer with a plan",
+            "I approve it or redefine it",
+            "Agents build, each in its own git worktree",
+            "Checks and reviews, in cycles",
+            "Confirm it's merged before cleaning up"
+          ],
+          "waitsAt": "I approve it or redefine it"
+        }
+      ]
+    },
+    {
+      "name": "Syncflow Steady",
+      "status": "Coming soon",
+      "href": "https://steady.syncflow.me",
+      "linkLabel": "Visit Steady",
+      "iconUrl": "/images/ventures/steady-icon.svg",
+      "imageUrl": "/images/ventures/steady-social.jpg",
+      "imageAlt": "Steady: a night valley drawn in blue contour lines with a line of vehicle lights, and the words In a crisis, keep every team on the same plan",
+      "role": "Founder",
+      "tagline": "Civil-military coordination for floods, blackouts, cyberattacks and conflict. Steady carries each approved change of plan to the agencies and units it affects, through their own chains of command, and shows who hasn't acknowledged it.",
+      "highlights": [],
+      "bullets": [],
+      "stack": []
     }
-  ]
+  ],
+  "next": {
+    "title": "Where I'm heading: DIANA",
+    "href": "https://www.diana.nato.int",
+    "linkLabel": "About DIANA",
+    "text": "DIANA is NATO's accelerator for dual-use technology, the kind that serves civilians and defence alike. It's the programme I'm aiming for with Steady: a product where civil protection and armed forces get equal weight, and people make every decision.",
+    "note": "This is a goal, not an affiliation. Steady is independent and isn't endorsed by NATO, the EU or any armed force."
+  }
 }

@@ -14,7 +14,7 @@ export const contentType = 'image/png';
 export const revalidate = 3600;
 
 const PRIMARY = '#3361E1';
-const MUTED = '#F4F4F5';
+const MUTED = '#151C33';
 const WEEKS_SHOWN = 34;
 
 const LEVEL_OPACITY: Record<ContributionLevel, number> = {
@@ -49,29 +49,24 @@ export default async function OpengraphImage() {
   const avatarSrc = `data:image/png;base64,${avatar.toString('base64')}`;
   const weeks = activity?.weeks.slice(-WEEKS_SHOWN) ?? [];
 
-  const bodyText = `${profile.headline}${profile.availability ?? ''}${domain}`;
+  const bodyText = `${profile.name}${profile.headline}${profile.availability ?? ''}${domain}`;
   // Fall back to the built-in font if Google Fonts is unreachable at build time
   const fonts = await Promise.all([
-    loadGoogleFont('Unbounded', 700, profile.name).then((data) => ({
+    loadGoogleFont('Rubik', 300, bodyText).then((data) => ({
       data,
-      name: 'Unbounded',
-      weight: 700 as const,
-    })),
-    loadGoogleFont('Instrument+Sans', 400, bodyText).then((data) => ({
-      data,
-      name: 'Instrument Sans',
-      weight: 400 as const,
+      name: 'Rubik',
+      weight: 300 as const,
     })),
   ]).catch(() => undefined);
 
   return new ImageResponse(
     <div
       style={{
-        background: 'white',
-        color: '#09090B',
+        background: '#000',
+        color: '#FFF',
         display: 'flex',
         flexDirection: 'column',
-        fontFamily: 'Instrument Sans',
+        fontFamily: 'Rubik',
         height: '100%',
         justifyContent: 'space-between',
         padding: 72,
@@ -89,16 +84,16 @@ export default async function OpengraphImage() {
         >
           <div
             style={{
-              fontFamily: 'Unbounded',
+              fontFamily: 'Rubik',
               fontSize: 76,
-              fontWeight: 700,
+              fontWeight: 300,
               letterSpacing: -3,
               lineHeight: 1,
             }}
           >
             {profile.name}
           </div>
-          <div style={{ color: '#3F3F46', fontSize: 36, lineHeight: 1.3 }}>
+          <div style={{ color: '#CDD4E4', fontSize: 36, lineHeight: 1.3 }}>
             {profile.headline}
           </div>
         </div>
@@ -108,7 +103,7 @@ export default async function OpengraphImage() {
           alt=''
           width={180}
           height={180}
-          style={{ border: '1px solid #E4E4E7', borderRadius: 9999 }}
+          style={{ borderRadius: 9999 }}
         />
       </div>
 
@@ -143,7 +138,7 @@ export default async function OpengraphImage() {
               {profile.availability}
             </div>
           )}
-          <div style={{ color: PRIMARY, fontSize: 26 }}>{domain}</div>
+          <div style={{ color: '#7F9FF2', fontSize: 26 }}>{domain}</div>
         </div>
         {weeks.length > 0 && (
           <div style={{ display: 'flex', gap: 4 }}>

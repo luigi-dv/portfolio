@@ -47,13 +47,13 @@ export const ProjectList = ({
 }: {
   projects: ProjectWithRepository[];
 }) => (
-  <ul className='divide-y border-y'>
+  <ul className='grid gap-x-12 sm:grid-cols-2'>
     {projects.map((project) => {
       const href = project.href ?? project.repository?.url;
       return (
-        <li key={project.title} className='relative py-5 group'>
+        <li key={project.title} className='rise relative border-t py-6 group'>
           <div className='flex items-baseline justify-between gap-4'>
-            <h3 className='font-medium leading-snug'>
+            <h3 className='subtitle'>
               {href ? (
                 <a
                   href={href}
@@ -68,14 +68,14 @@ export const ProjectList = ({
                 project.title
               )}
             </h3>
-            <span className='shrink-0 text-xs tabular-nums text-muted-foreground'>
+            <span className='label shrink-0 text-muted-foreground'>
               {project.year}
             </span>
           </div>
-          <p className='mt-0.5 text-xs text-muted-foreground'>
+          <p className='mt-1 text-sm text-muted-foreground'>
             {project.context}
           </p>
-          <p className='mt-2 text-sm text-pretty max-w-prose'>
+          <p className='mt-3 text-base text-pretty text-soft'>
             {project.outcome}
           </p>
           {project.caseStudyHref && (
@@ -89,7 +89,7 @@ export const ProjectList = ({
               <ArrowRightIcon className='size-3.5' aria-hidden='true' />
             </TrackedLink>
           )}
-          <div className='mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground'>
+          <div className='mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground'>
             <span>{project.stack.join(', ')}</span>
             {project.repository ? (
               <RepositoryMeta repository={project.repository} />

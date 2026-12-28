@@ -77,11 +77,17 @@ It's a pull model. Your agent says it's alive, claims work, does it and sends th
 
 <AutopilotDiagram />
 
-## Building it with parallel agents
+## The harness: building it with parallel agents
 
 It was amazing. I defined the architecture, the functional requirements and the UI constraints, and I focused on the feature, the data and the infrastructure. The agents took care of component encapsulation, clean code, single-responsibility components, and writing tests from the natural-language specs I gave them. I built it in seven batches, each one split across agents working in their own git worktrees.
 
-Honestly, this is where I got proficient in what's called Harness Engineering: creating feedback loops in my local agent environment, so every change, from another agent or from me, gets checked and reviewed in cycles, and they give me feedback and their plan. Around 30% of the time the plan was exactly what I was aiming for. The rest of the time it needed a small tweak, or I had to redefine things the AI had assumed.
+Honestly, this is where I got proficient in what's called Harness Engineering: creating feedback loops in my local agent environment, so every change, from another agent or from me, gets checked and reviewed in cycles, and they give me feedback and their plan.
+
+<HarnessDiagram />
+
+Around 30% of the time the plan was exactly what I was aiming for. The rest of the time it needed a small tweak, or I had to redefine things the AI had assumed.
+
+It's the same idea as Autopilot itself. The user gets a ladder, guardrails and an approval; I get specs, isolated worktrees and a review. In both cases the agent does the work and a person decides whether it counts.
 
 Two lessons from that way of working:
 

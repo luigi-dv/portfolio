@@ -24,7 +24,7 @@ export const CaseStudyArticle = ({
   <>
     <header className='space-y-4'>
       {notice}
-      <h1 className='font-display text-2xl sm:text-4xl font-bold tracking-tighter leading-tight text-balance'>
+      <h1 className='font-display text-[clamp(2rem,5vw,3.5rem)] font-light tracking-[-0.035em] leading-[1.08] text-balance'>
         {title}
       </h1>
       <p className='text-sm text-muted-foreground'>{byline}</p>
@@ -32,7 +32,7 @@ export const CaseStudyArticle = ({
         {facts.map((fact) => (
           <div key={fact.label} className='flex flex-col-reverse gap-0.5'>
             <dt className='text-xs text-muted-foreground'>{fact.label}</dt>
-            <dd className='font-display text-lg font-semibold tracking-tight whitespace-nowrap'>
+            <dd className='font-display text-2xl font-light tracking-tight whitespace-nowrap'>
               {fact.value}
               {fact.illustrative && (
                 <sup className='ml-0.5 font-sans text-xs font-normal text-muted-foreground'>
@@ -46,7 +46,7 @@ export const CaseStudyArticle = ({
       <p className='text-xs text-muted-foreground'>{stack.join(', ')}</p>
     </header>
 
-    <div className='prose prose-neutral dark:prose-invert max-w-none text-pretty prose-headings:font-display prose-headings:tracking-tight prose-h2:text-lg prose-h2:mt-10 prose-a:text-primary prose-li:my-1 prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:text-[0.875em] prose-pre:bg-muted prose-pre:text-foreground'>
+    <div className='prose prose-neutral dark:prose-invert prose-lg font-light text-soft prose-headings:font-light prose-strong:font-medium max-w-none text-pretty prose-headings:font-display prose-headings:tracking-[-0.03em] prose-h2:text-3xl prose-h2:mt-14 prose-a:text-primary prose-li:my-1 prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:text-[0.875em] prose-pre:rounded-2xl prose-pre:bg-card prose-pre:text-foreground'>
       {children}
     </div>
   </>

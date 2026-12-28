@@ -21,8 +21,8 @@ export default async function HomeLayout({
   const contactData = await getContactData();
 
   return (
-    <div className='max-w-2xl mx-auto pt-12 pb-32 sm:pt-24 px-6'>
-      <main id='top' className='flex flex-col min-h-[100dvh] gap-y-20'>
+    <>
+      <main id='top' className='mx-auto min-h-svh max-w-[1200px] px-5 sm:px-8'>
         {children}
       </main>
       {navigationData && contactData && (
@@ -31,6 +31,6 @@ export default async function HomeLayout({
           contact={contactData.contact}
         />
       )}
-    </div>
+    </>
   );
 }

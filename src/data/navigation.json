@@ -1,8 +1,29 @@
 {
   "navbar": [
-    { "href": "/#top", "icon": "home", "label": "Home" },
-    { "href": "/#work", "icon": "code", "label": "Selected work" },
-    { "href": "/#experience", "icon": "briefcase", "label": "Experience" },
-    { "href": "/#ventures", "icon": "rocket", "label": "Ldvloper & Syncflow" }
+    {
+      "href": "/#top",
+      "icon": "home",
+      "label": "Home"
+    },
+    {
+      "href": "/#work",
+      "icon": "code",
+      "label": "Selected work"
+    },
+    {
+      "href": "/#rag",
+      "icon": "search",
+      "label": "RAG & evaluation"
+    },
+    {
+      "href": "/#ventures",
+      "icon": "rocket",
+      "label": "Ldvloper & Syncflow"
+    },
+    {
+      "href": "/#experience",
+      "icon": "briefcase",
+      "label": "Experience"
+    }
   ]
 }

@@ -1,20 +1,19 @@
 import React, { Suspense } from 'react';
 
-import { Icons } from '@/components/Icons';
-import { Badge } from '@/components/ui/badge';
+import { Chapter } from '@/components/Chapter';
 import { Section } from '@/components/Section';
 import { Ventures } from '@/components/Ventures';
+import { SkillField } from '@/components/SkillField';
 import { ProjectList } from '@/components/ProjectList';
 import { TrackedLink } from '@/components/TrackedLink';
-import { buttonVariants } from '@/components/ui/button';
 import { PersonJsonLd } from '@/components/PersonJsonLd';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
+import { RetrievalPipeline } from '@/components/RetrievalPipeline';
 import { ExperienceTimeline } from '@/components/ExperienceTimeline';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { CodeActivity, CodeActivitySkeleton } from '@/components/CodeActivity';
 
-import { cn } from '@/lib/utils';
-
+import { getLabData } from '@/services/labService';
 import { getWorkData } from '@/services/workService';
 import { getProjects } from '@/services/projectService';
 import { getContactData } from '@/services/contactService';
@@ -25,13 +24,8 @@ import { getTestimonialData } from '@/services/testimonialService';
 
 import { renderInline } from '@/utilities/markdown';
 import { formatMonth, formatPeriod } from '@/utilities/date';
+import { ArrowUpRightIcon, DownloadIcon } from 'lucide-react';
 import { caseStudies, getCaseStudy, isPublished } from '@/content/case-studies';
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  DownloadIcon,
-  MapPinIcon,
-} from 'lucide-react';
 
 // Regenerate hourly (matches GITHUB_REVALIDATE) so GitHub activity stays fresh
 export const revalidate = 3600;
@@ -39,6 +33,7 @@ export const revalidate = 3600;
 const Home = async () => {
   const [
     profile,
+    lab,
     work,
     projects,
     ventures,
@@ -47,6 +42,7 @@ const Home = async () => {
     testimonialData,
   ] = await Promise.all([
     getProfileData(),
+    getLabData(),
     getWorkData(),
     getProjects(),
     getVentureData(),
@@ -69,48 +65,45 @@ const Home = async () => {
         education={educationData.education}
         sameAs={sameAs}
       />
-      <header className='space-y-8'>
-        <div className='flex items-start justify-between gap-6'>
-          <div className='space-y-4'>
-            <h1 className='font-display text-3xl sm:text-5xl font-bold tracking-tighter leading-[1.05]'>
-              {profile.name}
-            </h1>
-            <p className='text-lg sm:text-xl text-pretty max-w-md'>
-              {profile.headline}
-            </p>
-            <p className='inline-flex items-center gap-1.5 text-sm text-muted-foreground'>
-              <MapPinIcon className='size-3.5' aria-hidden='true' />
-              {profile.location}
-            </p>
-            {profile.availability && (
-              <p className='flex items-start gap-2 text-sm'>
-                <span
-                  className='mt-1.5 size-2 shrink-0 rounded-full bg-emerald-500'
-                  aria-hidden='true'
-                />
-                {profile.availability}
-              </p>
-            )}
-          </div>
-          <Avatar className='size-20 sm:size-28 shrink-0 border'>
-            <AvatarImage
-              alt={profile.name}
-              src={profile.avatarUrl}
-              height={112}
-              width={112}
-            />
-            <AvatarFallback>{profile.initials}</AvatarFallback>
-          </Avatar>
-        </div>
-        <div className='flex flex-wrap gap-2'>
+      <SkillField />
+      <header
+        data-stage='0'
+        className='relative flex min-h-svh flex-col items-center justify-center pb-28 pt-12 text-center'
+      >
+        {/* Shades the scene behind the words so they stay readable */}
+        <div
+          className='absolute -inset-x-5 inset-y-0 -z-10 sm:-inset-x-8 bg-[radial-gradient(ellipse_620px_440px_at_50%_48%,rgb(0_0_0/.8),rgb(0_0_0/.55)_60%,transparent)]'
+          aria-hidden='true'
+        />
+        <Avatar className='size-24 sm:size-28'>
+          <AvatarImage
+            alt={profile.name}
+            src={profile.avatarUrl}
+            height={112}
+            width={112}
+          />
+          <AvatarFallback>{profile.initials}</AvatarFallback>
+        </Avatar>
+        <h1 className='mt-7 font-display text-[clamp(2.75rem,7vw,5.25rem)] font-light leading-[1.04] tracking-[-0.035em]'>
+          {profile.name}
+        </h1>
+        <p className='mt-6 max-w-[36ch] text-xl font-light text-balance sm:text-2xl'>
+          {profile.headline}
+        </p>
+        {profile.availability && (
+          <p className='label mt-7 max-w-[44ch] text-balance text-soft'>
+            [{profile.availability.replace(/\.$/, '')}]
+          </p>
+        )}
+        <div className='mt-5 flex flex-wrap justify-center gap-x-9'>
           <TrackedLink
             event='Email click'
             eventData={{ location: 'hero' }}
             href={`mailto:${profile.email}`}
-            className={cn(buttonVariants(), 'gap-2')}
+            className='go'
           >
-            <Icons.email className='size-4' aria-hidden='true' />
             Email me
+            <ArrowUpRightIcon aria-hidden='true' />
           </TrackedLink>
           <TrackedLink
             event='LinkedIn click'
@@ -118,10 +111,10 @@ const Home = async () => {
             href={profile.linkedinUrl}
             target='_blank'
             rel='noopener noreferrer'
-            className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}
+            className='go'
           >
-            <Icons.linkedin className='size-4' aria-hidden='true' />
             LinkedIn
+            <ArrowUpRightIcon aria-hidden='true' />
           </TrackedLink>
           <TrackedLink
             event='GitHub click'
@@ -129,46 +122,71 @@ const Home = async () => {
             href={profile.githubUrl}
             target='_blank'
             rel='noopener noreferrer'
-            className={cn(buttonVariants({ variant: 'outline' }), 'gap-2')}
+            className='go'
           >
-            <Icons.github className='size-4' aria-hidden='true' />
             GitHub
+            <ArrowUpRightIcon aria-hidden='true' />
           </TrackedLink>
-        </div>
-        <div className='space-y-3 text-sm sm:text-base text-muted-foreground text-pretty max-w-prose'>
-          {profile.summary.map((paragraph) => (
-            <p key={paragraph}>{renderInline(paragraph)}</p>
-          ))}
         </div>
       </header>
 
-      <Section
+      <Section id='about' title={`Based in ${profile.location}`}>
+        <div className='grid gap-x-12 gap-y-6 text-lg text-pretty text-soft md:grid-cols-2'>
+          {profile.summary.map((paragraph) => (
+            <p key={paragraph} className='rise border-t pt-5'>
+              {renderInline(paragraph)}
+            </p>
+          ))}
+        </div>
+      </Section>
+
+      <Chapter
+        stage={1}
         id='work'
         title='Selected work'
         description="Two deep dives first, then more of what I've built. Most of it lives in private codebases, so I describe the result rather than link to the code."
       >
-        <div className='space-y-4'>
+        <div className='grid gap-5 md:grid-cols-2'>
           {publishedStudies.map((study) => (
             <CaseStudyCard key={study.slug} study={study} />
           ))}
         </div>
-        <h3 className='mt-10 mb-1 text-sm font-semibold'>More work</h3>
+        <h3 className='title mb-7 mt-16'>More work</h3>
         <ProjectList
           projects={projects.filter((project) => !project.caseStudyHref)}
         />
-      </Section>
+      </Chapter>
+      <Chapter
+        stage={2}
+        id='rag'
+        title='RAG and evaluation'
+        description='A model with retrieval is only as good as what it finds, so I started there: a search engine for research papers, built one stage at a time. Then the other half of the question, whether you can trust the answer.'
+      >
+        <RetrievalPipeline stages={lab.pipeline} />
+        <h3 className='title mb-7 mt-16'>The code</h3>
+        <ProjectList projects={lab.projects} />
+      </Chapter>
+      <Chapter
+        stage={3}
+        id='ventures'
+        title='Entrepreneurship'
+        description='I run my own studio and build products end to end. Syncflow plans the work, Autopilot does the steps you allow, and a harness of checks and reviews keeps the agents that build it in line.'
+      >
+        <Ventures ventures={ventures} />
+      </Chapter>
       <Section id='how-i-work' title='How I work'>
-        <ul className='space-y-6'>
+        <ul className='grid gap-x-12 gap-y-9 md:grid-cols-2'>
           {profile.principles.map((principle) => (
-            <li key={principle.title} className='space-y-1.5'>
-              <h3 className='font-medium leading-snug'>{principle.title}</h3>
+            <li
+              key={principle.title}
+              className='rise space-y-2.5 border-t pt-5'
+            >
+              <h3 className='subtitle'>{principle.title}</h3>
 
-              <p className='text-sm text-muted-foreground text-pretty max-w-prose'>
-                {principle.text}
-              </p>
+              <p className='text-pretty text-soft'>{principle.text}</p>
 
               {principle.steps && (
-                <ol className='list-decimal space-y-1 pl-5 text-sm text-muted-foreground marker:text-muted-foreground/70 max-w-prose'>
+                <ol className='list-decimal space-y-1.5 pl-5 text-soft marker:text-primary'>
                   {principle.steps.map((step) => (
                     <li key={step} className='text-pretty'>
                       {step}
@@ -182,11 +200,11 @@ const Home = async () => {
                   href={`/work/${principle.caseStudy}`}
                   event='Case study open'
                   eventData={{ location: 'how-i-work' }}
-                  className='inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline'
+                  className='go'
                 >
                   {principle.linkLabel ?? 'Read the case study'}
 
-                  <ArrowRightIcon className='size-3.5' aria-hidden='true' />
+                  <ArrowUpRightIcon aria-hidden='true' />
                 </TrackedLink>
               )}
             </li>
@@ -194,21 +212,21 @@ const Home = async () => {
         </ul>
       </Section>
       <Section id='testimonials' title='What colleagues say'>
-        <div className='space-y-8'>
+        <div className='grid gap-5 md:grid-cols-3'>
           {testimonialData.testimonials.map((testimonial) => (
             <figure
               key={testimonial.name}
-              className='border-l-2 border-primary/70 pl-5'
+              className='panel rise flex flex-col p-6 sm:p-7'
             >
-              <blockquote className='text-pretty max-w-prose'>
+              <blockquote className='flex-1 text-lg text-pretty'>
                 <p>&ldquo;{testimonial.quote}&rdquo;</p>
               </blockquote>
-              <figcaption className='mt-3 text-sm'>
+              <figcaption className='mt-7 text-base'>
                 <span className='font-medium'>{testimonial.name}</span>
                 <span className='text-muted-foreground'>
                   , {testimonial.role}
                 </span>
-                <span className='block text-xs text-muted-foreground'>
+                <span className='mt-1 block text-sm text-muted-foreground'>
                   {testimonial.relationship}. LinkedIn recommendation,{' '}
                   {formatMonth(testimonial.date)}
                 </span>
@@ -220,22 +238,15 @@ const Home = async () => {
           href={testimonialData.sourceUrl}
           target='_blank'
           rel='noopener noreferrer'
-          className='mt-6 inline-flex w-fit items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline'
+          className='go mt-6'
         >
           Read the full recommendations on LinkedIn
-          <ArrowUpRightIcon className='size-3.5' aria-hidden='true' />
+          <ArrowUpRightIcon aria-hidden='true' />
         </a>
       </Section>
 
       <Section id='experience' title='Experience'>
         <ExperienceTimeline work={work} />
-      </Section>
-      <Section
-        id='ventures'
-        title='Entrepreneurship'
-        description='Alongside client work, I run my own studio and build products end to end, from design to launch.'
-      >
-        <Ventures ventures={ventures} />
       </Section>
       <Section
         id='activity'
@@ -247,29 +258,23 @@ const Home = async () => {
         </Suspense>
       </Section>
       <Section id='skills' title='Skills'>
-        <dl className='grid gap-4 sm:grid-cols-[8rem_1fr] sm:gap-x-6 text-sm'>
+        <dl className='grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3'>
           {profile.skills.map((group) => (
-            <React.Fragment key={group.label}>
-              <dt className='font-medium sm:pt-0.5'>{group.label}</dt>
-              <dd className='-mt-2 sm:mt-0'>
-                <ul className='flex flex-wrap gap-1.5'>
-                  {group.items.map((skill) => (
-                    <li key={skill}>
-                      <Badge variant='secondary' className='font-normal'>
-                        {skill}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
+            <div key={group.label} className='rise border-t pt-5'>
+              <dt className='subtitle'>{group.label}</dt>
+              <dd className='mt-2 text-pretty text-soft'>
+                {group.items.join(', ')}
               </dd>
-            </React.Fragment>
+            </div>
           ))}
-          <dt className='font-medium sm:pt-0.5'>Languages</dt>
-          <dd className='-mt-2 sm:mt-0 text-muted-foreground'>
-            {profile.languages
-              .map((language) => `${language.name} (${language.level})`)
-              .join(', ')}
-          </dd>
+          <div className='rise border-t pt-5'>
+            <dt className='subtitle'>Languages</dt>
+            <dd className='mt-2 text-pretty text-soft'>
+              {profile.languages
+                .map((language) => `${language.name} (${language.level})`)
+                .join(', ')}
+            </dd>
+          </div>
         </dl>
       </Section>
       <Section id='education' title='Education'>
@@ -285,7 +290,7 @@ const Home = async () => {
                 <AvatarFallback>{education.school[0]}</AvatarFallback>
               </Avatar>
               <div className='flex-1'>
-                <h3 className='text-sm font-semibold leading-tight'>
+                <h3 className='text-lg leading-tight'>
                   <a
                     href={education.href}
                     target='_blank'
@@ -295,22 +300,22 @@ const Home = async () => {
                     {education.school}
                   </a>
                 </h3>
-                <p className='text-xs text-muted-foreground'>
+                <p className='text-sm text-muted-foreground'>
                   {education.degree}
                 </p>
               </div>
-              <p className='hidden sm:block text-xs tabular-nums text-muted-foreground'>
+              <p className='label hidden sm:block text-muted-foreground'>
                 {formatPeriod(education.start, education.end)}
               </p>
             </li>
           ))}
         </ul>
-        <h3 className='mt-8 mb-3 text-sm font-semibold'>Certifications</h3>
-        <ul className='space-y-2 text-sm'>
+        <h3 className='subtitle mb-4 mt-10'>Certifications</h3>
+        <ul>
           {educationData.certifications.map((certification) => (
             <li
               key={certification.name}
-              className='flex items-baseline justify-between gap-4'
+              className='flex items-baseline justify-between gap-6 border-t py-3'
             >
               <span>
                 {certification.name}
@@ -318,82 +323,79 @@ const Home = async () => {
                   , {certification.issuer}
                 </span>
               </span>
-              <span className='text-xs tabular-nums text-muted-foreground'>
+              <span className='label text-muted-foreground'>
                 {certification.year}
               </span>
             </li>
           ))}
         </ul>
       </Section>
-      <Section
-        id='contact'
-        title='Get in touch'
-        description={profile.contact.intro}
-      >
-        <div className='grid gap-4 sm:grid-cols-2'>
-          <div className='flex flex-col rounded-xl border p-5'>
-            <h3 className='font-medium'>{profile.contact.hiring.title}</h3>
-            <p className='mt-1.5 flex-1 text-sm text-muted-foreground text-pretty'>
-              {profile.contact.hiring.text}
-            </p>
-            <div className='mt-4 flex flex-wrap gap-2'>
-              <TrackedLink
-                event='Email click'
-                eventData={{ location: 'contact-hiring' }}
-                href={`mailto:${profile.email}?subject=${encodeURIComponent(profile.contact.hiring.subject)}`}
-                className={cn(buttonVariants({ size: 'sm' }), 'gap-1.5')}
-              >
-                <Icons.email className='size-3.5' aria-hidden='true' />
-                Email me
-              </TrackedLink>
-              <TrackedLink
-                event='CV download'
-                eventData={{ location: 'contact' }}
-                href={profile.cvUrl}
-                download
-                className={cn(
-                  buttonVariants({ size: 'sm', variant: 'outline' }),
-                  'gap-1.5'
-                )}
-              >
-                <DownloadIcon className='size-3.5' aria-hidden='true' />
-                Download CV
-              </TrackedLink>
+      <div data-stage='4'>
+        <Section
+          id='contact'
+          title='Get in touch'
+          description={profile.contact.intro}
+        >
+          <div className='grid gap-5 md:grid-cols-2'>
+            <div className='panel rise flex flex-col p-6 sm:p-9'>
+              <h3 className='title'>{profile.contact.hiring.title}</h3>
+              <p className='mt-3 flex-1 text-[17px] text-pretty text-soft'>
+                {profile.contact.hiring.text}
+              </p>
+              <div className='mt-6 flex flex-wrap gap-x-9'>
+                <TrackedLink
+                  event='Email click'
+                  eventData={{ location: 'contact-hiring' }}
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(profile.contact.hiring.subject)}`}
+                  className='go'
+                >
+                  Email me
+                  <ArrowUpRightIcon aria-hidden='true' />
+                </TrackedLink>
+                <TrackedLink
+                  event='CV download'
+                  eventData={{ location: 'contact' }}
+                  href={profile.cvUrl}
+                  download
+                  className='go'
+                >
+                  Download CV
+                  <DownloadIcon aria-hidden='true' />
+                </TrackedLink>
+              </div>
+            </div>
+            <div className='panel rise flex flex-col p-6 sm:p-9'>
+              <h3 className='title'>{profile.contact.project.title}</h3>
+              <p className='mt-3 flex-1 text-[17px] text-pretty text-soft'>
+                {profile.contact.project.text}
+              </p>
+              <div className='mt-6 flex flex-wrap gap-x-9'>
+                <TrackedLink
+                  event='Project enquiry click'
+                  eventData={{ location: 'contact' }}
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(profile.contact.project.subject)}`}
+                  className='go'
+                >
+                  Email me
+                  <ArrowUpRightIcon aria-hidden='true' />
+                </TrackedLink>
+                <TrackedLink
+                  event='Ldvloper click'
+                  eventData={{ location: 'contact' }}
+                  href={ventures.company.href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='go'
+                >
+                  Visit Ldvloper
+                  <ArrowUpRightIcon aria-hidden='true' />
+                </TrackedLink>
+              </div>
             </div>
           </div>
-          <div className='flex flex-col rounded-xl border p-5'>
-            <h3 className='font-medium'>{profile.contact.project.title}</h3>
-            <p className='mt-1.5 flex-1 text-sm text-muted-foreground text-pretty'>
-              {profile.contact.project.text}
-            </p>
-            <div className='mt-4 flex flex-wrap gap-2'>
-              <TrackedLink
-                event='Project enquiry click'
-                eventData={{ location: 'contact' }}
-                href={`mailto:${profile.email}?subject=${encodeURIComponent(profile.contact.project.subject)}`}
-                className={cn(buttonVariants({ size: 'sm' }), 'gap-1.5')}
-              >
-                <Icons.email className='size-3.5' aria-hidden='true' />
-                Email me
-              </TrackedLink>
-              <TrackedLink
-                event='Ldvloper click'
-                eventData={{ location: 'contact' }}
-                href={ventures.company.href}
-                target='_blank'
-                rel='noopener noreferrer'
-                className={cn(
-                  buttonVariants({ size: 'sm', variant: 'outline' }),
-                  'gap-1.5'
-                )}
-              >
-                Visit Ldvloper
-                <ArrowUpRightIcon className='size-3.5' aria-hidden='true' />
-              </TrackedLink>
-            </div>
-          </div>
-        </div>
-      </Section>
+        </Section>
+        <div className='h-[45svh]' />
+      </div>
     </>
   );
 };
