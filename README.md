@@ -2,7 +2,7 @@
 
 [![The portfolio home page: name, headline, contact buttons, a short bio and the start of the Selected work section](.github/screenshot.png)](https://luigelo.ldvloper.com)
 
-My portfolio, live at **[luigelo.ldvloper.com](https://luigelo.ldvloper.com)**. It opens on a live WebGL scene that rearranges into each skill as you scroll, and leads with two engineering case studies: a production migration of 40M+ records out of a monolith, and an AI agent that always asks before acting. Products (`/ventures`), retrieval and LLM evaluation (`/research`) and everything about me (`/about`) have their own pages.
+My portfolio, live at **[luigelo.ldvloper.com](https://luigelo.ldvloper.com)**. It opens on a live WebGL scene that rearranges into each skill as you scroll, and leads with three engineering case studies: a production migration of 40M+ records out of a monolith, an AI agent that always asks before acting, and two native iOS apps built one way. Products (`/ventures`), retrieval and LLM evaluation (`/research`) and everything about me (`/about`) have their own pages.
 
 Built with Next.js 16 (App Router), React 19 and TypeScript, styled with Tailwind CSS and Radix UI primitives, with MDX for the case studies and Motion for the animations. The contribution graph comes from the GitHub GraphQL API, fetched on the server and revalidated hourly. Hosted on Vercel, with Vercel Analytics and Speed Insights.
 

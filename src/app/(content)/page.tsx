@@ -58,6 +58,8 @@ const Home = async () => {
       getTestimonialData(),
     ]);
 
+  const studies = caseStudies.filter(isPublished);
+
   const sameAs = Object.values(contactData?.contact.social ?? {})
     .map((social) => social.url)
     .filter((url) => url.startsWith('https://'));
@@ -149,11 +151,15 @@ const Home = async () => {
         stage={1}
         id='work'
         title='Selected work'
-        description='Two deep dives into systems people depend on: what could go wrong, and how I made sure it did not.'
+        description='Three deep dives into systems people depend on: what could go wrong, and how I made sure it did not.'
       >
         <div className='grid gap-5 md:grid-cols-2'>
-          {caseStudies.filter(isPublished).map((study) => (
-            <CaseStudyCard key={study.slug} study={study} />
+          {studies.map((study, index) => (
+            <CaseStudyCard
+              key={study.slug}
+              study={study}
+              isWide={index === studies.length - 1 && index % 2 === 0}
+            />
           ))}
         </div>
       </Chapter>

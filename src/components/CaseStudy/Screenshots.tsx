@@ -4,8 +4,8 @@ import Image from 'next/image';
 
 /**
  * A row of phone screenshots with one caption. Screenshots are 660×1434
- * WebP files (iPhone captures resized), served from the link's own asset
- * folder so they disappear with it.
+ * WebP files (iPhone captures resized). For a shared link they come from its
+ * own asset folder, so they disappear with it.
  */
 export const Screens = ({
   caption,
@@ -26,7 +26,7 @@ interface ShotProps {
   /** File name inside the link's asset folder */
   src: string;
   alt: string;
-  /** Asset folder of the link, injected by the /case/[id] page */
+  /** Asset folder; for shared links, injected by the /case/[id] page */
   basePath: string;
 }
 
