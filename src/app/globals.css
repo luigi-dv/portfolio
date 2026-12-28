@@ -152,6 +152,173 @@
   }
 }
 
+/*
+ * Isometric scenes and diagram arrows. Everything rests as a complete
+ * picture; motion only starts when it is welcome. Distances are in scene
+ * units and match the spacing in src/lib/iso/scenes.ts.
+ */
+.iso-glow,
+.iso-packet,
+.diagram-pulse {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iso-conveyor {
+    animation: iso-conveyor 1.8s linear infinite;
+  }
+  .iso-conveyor-first {
+    animation-name: iso-conveyor, iso-appear;
+    animation-duration: 1.8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+  }
+  .iso-conveyor-last {
+    animation-name: iso-conveyor, iso-vanish;
+    animation-duration: 1.8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+  }
+  .iso-glow {
+    animation: iso-glow var(--iso-cycle, 1.8s) ease-in-out infinite;
+    animation-delay: calc(var(--step, 0) * 0.35s);
+  }
+  .iso-hop {
+    animation: iso-hop 9s ease-in-out infinite;
+  }
+  .iso-wait {
+    animation: iso-wait 9s ease-in-out infinite;
+  }
+  .iso-link path {
+    animation: iso-link 0.9s linear infinite;
+  }
+  .iso-packet {
+    animation: iso-packet 2.7s ease-in-out infinite;
+    animation-delay: calc(var(--step, 0) * 0.45s);
+  }
+  .diagram-pulse {
+    stroke-dasharray: 18 100;
+    animation: diagram-pulse 2.8s ease-in-out infinite;
+  }
+}
+/* One place along the belt: 34 units on the x axis */
+@keyframes iso-conveyor {
+  to {
+    transform: translate(29.44px, 17px);
+  }
+}
+@keyframes iso-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes iso-vanish {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes iso-glow {
+  0%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+}
+/* Up the ladder, one level is (-55.4, -70); then it waits for a person */
+@keyframes iso-hop {
+  0% {
+    opacity: 0;
+    transform: translate(221.7px, 262px);
+  }
+  4%,
+  9% {
+    opacity: 1;
+    transform: translate(221.7px, 280px);
+  }
+  13% {
+    transform: translate(194px, 186px);
+  }
+  17%,
+  21% {
+    transform: translate(166.3px, 210px);
+  }
+  25% {
+    transform: translate(138.6px, 116px);
+  }
+  29%,
+  33% {
+    transform: translate(110.9px, 140px);
+  }
+  37% {
+    transform: translate(83.1px, 46px);
+  }
+  41%,
+  45% {
+    transform: translate(55.4px, 70px);
+  }
+  49% {
+    transform: translate(27.7px, -24px);
+  }
+  53%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes iso-wait {
+  0%,
+  53%,
+  66%,
+  79%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  59%,
+  72%,
+  85% {
+    opacity: 0.6;
+  }
+}
+@keyframes iso-link {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+@keyframes iso-packet {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-104px);
+  }
+}
+@keyframes diagram-pulse {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 18;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -82;
+  }
+}
+
 /* CV: A4 sheet on screen, clean pages in print */
 @media print {
   @page {

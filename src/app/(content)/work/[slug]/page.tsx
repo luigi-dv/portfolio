@@ -53,6 +53,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
       <CaseStudyArticle
         title={study.title}
+        art={study.art}
         byline={`${study.company}, ${study.period}. ${study.role}.`}
         facts={study.facts}
         stack={study.stack}
