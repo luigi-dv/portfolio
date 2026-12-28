@@ -1,0 +1,58 @@
+{
+  "projects": [
+    {
+      "title": "Hybrid Paper Search",
+      "context": "Retrieval, the R in RAG",
+      "year": "2026",
+      "outcome": "Search over about 300 arXiv papers, by keyword and by meaning. Vector search finds related papers that share no words with the question, and keyword search keeps working if the embedding service goes down.",
+      "stack": [
+        "PostgreSQL",
+        "pgvector",
+        "TypeScript",
+        "Fastify",
+        "Python",
+        "FastAPI"
+      ],
+      "private": false,
+      "href": "https://github.com/luigi-dv/hybrid-paper-search",
+      "repo": "luigi-dv/hybrid-paper-search"
+    },
+    {
+      "title": "FlipRate",
+      "context": "LLM evaluation, Apart AI x Epistemics sprint",
+      "year": "2026",
+      "outcome": "Do models drop a right answer when someone simply insists? I tested six on up to 100 exam questions each. The weakest gave up 58% of its right answers, the strongest none, and one sentence in the system prompt cut that 58% to 7%.",
+      "stack": ["Python", "Claude API", "Groq"],
+      "private": false,
+      "href": "https://github.com/luigi-dv/fliprate-eval",
+      "repo": "luigi-dv/fliprate-eval"
+    }
+  ],
+  "pipeline": [
+    {
+      "title": "Load",
+      "text": "arXiv abstracts, in batches that are safe to run again",
+      "done": true
+    },
+    {
+      "title": "Embed",
+      "text": "A Python service turns each text into a 384-number vector",
+      "done": true
+    },
+    {
+      "title": "Index",
+      "text": "GIN for words and HNSW for meaning, both in PostgreSQL",
+      "done": true
+    },
+    {
+      "title": "Search",
+      "text": "One API with a keyword route and a vector route",
+      "done": true
+    },
+    {
+      "title": "Fuse and rerank",
+      "text": "Reciprocal Rank Fusion, then a cross-encoder",
+      "done": false
+    }
+  ]
+}

@@ -44,7 +44,7 @@ export default async function CvPage() {
   const pdfUrl = `/cv/${cv.meta.fileName}`;
 
   return (
-    <div className='light min-h-screen bg-muted/50 text-foreground py-6 sm:py-10 print:bg-white print:p-0'>
+    <div className='light min-h-screen bg-muted text-foreground py-6 sm:py-10 print:bg-white print:p-0'>
       <nav className='mx-auto mb-4 flex w-full max-w-[210mm] items-center justify-between px-4 sm:px-0 print:hidden'>
         <Link
           href='/'

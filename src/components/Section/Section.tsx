@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { cn } from '@/lib/utils';
+
 interface SectionProps {
   id: string;
   title: string;
@@ -15,16 +17,17 @@ export const Section = ({
   id,
   title,
 }: SectionProps) => (
-  <section id={id} aria-labelledby={`${id}-title`} className={className}>
-    <header className='mb-6 space-y-1.5'>
-      <h2
-        id={`${id}-title`}
-        className='font-display text-lg font-semibold tracking-tight'
-      >
+  <section
+    id={id}
+    aria-labelledby={`${id}-title`}
+    className={cn('py-10 sm:py-14', className)}
+  >
+    <header className='rise mb-8 space-y-3 sm:mb-11'>
+      <h2 id={`${id}-title`} className='title'>
         {title}
       </h2>
       {description && (
-        <p className='text-sm text-muted-foreground text-pretty max-w-prose'>
+        <p className='max-w-[54ch] text-[17px] text-pretty text-soft'>
           {description}
         </p>
       )}

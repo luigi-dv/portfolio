@@ -39,7 +39,7 @@ export const CodeActivity = async ({ profileUrl }: CodeActivityProps) => {
 
   return (
     <div className='space-y-4'>
-      <p className='text-sm text-pretty max-w-prose'>
+      <p className='max-w-[62ch] text-[17px] text-pretty text-soft'>
         <strong className='font-semibold'>
           {formatNumber(totalContributions)} contributions
         </strong>{' '}
@@ -55,7 +55,7 @@ export const CodeActivity = async ({ profileUrl }: CodeActivityProps) => {
         href={profileUrl}
         target='_blank'
         rel='noopener noreferrer'
-        className='text-sm font-medium text-primary underline-offset-4 hover:underline w-fit'
+        className='go'
       >
         View GitHub profile
       </Link>

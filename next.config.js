@@ -5,9 +5,9 @@ const isProduction = process.env.NODE_ENV === 'production';
 /**
  * Content Security Policy. Everything is served from this origin: fonts are
  * self-hosted by next/font and Vercel Analytics/Speed Insights load from
- * /_vercel. 'unsafe-inline' is needed for the inline scripts Next.js and
- * next-themes emit on statically rendered pages (nonces require dynamic
- * rendering, which would turn off ISR).
+ * /_vercel. 'unsafe-inline' is needed for the inline scripts Next.js
+ * emits on statically rendered pages (nonces require dynamic rendering, which
+ * would turn off ISR).
  */
 const contentSecurityPolicy = [
   "default-src 'self'",

@@ -34,6 +34,7 @@ const config: Config = {
         },
         background: 'hsl(var(--background))',
         border: 'hsl(var(--border))',
+        brand: '#3361e1',
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
@@ -61,9 +62,13 @@ const config: Config = {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
         },
+        // Secondary text on black, and the one warning colour: a person is needed
+        soft: '#cdd4e4',
+        waiting: '#ffc46b',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'ui-sans-serif', 'system-ui'],
+        display: ['var(--font-sans)', 'ui-sans-serif', 'system-ui'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui'],
       },
       keyframes: {

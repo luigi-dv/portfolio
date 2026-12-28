@@ -126,7 +126,7 @@ export const DiagramFigure = ({
 
   return (
     <figure className='not-prose my-8 space-y-3'>
-      <div className='-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0'>
+      <div className='-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0'>
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className='h-auto w-full min-w-[640px] sm:min-w-0'

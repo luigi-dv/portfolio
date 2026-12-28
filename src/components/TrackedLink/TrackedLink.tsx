@@ -5,8 +5,7 @@ import React from 'react';
 import Link from 'next/link';
 import { track } from '@vercel/analytics';
 
-interface TrackedLinkProps
-  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+interface TrackedLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   /** Custom event name shown in Vercel Web Analytics */
   event: string;

@@ -1,6 +1,7 @@
 import {
   AutopilotDiagram,
   DemoModeDiagram,
+  HarnessDiagram,
   Illustrative,
   MigrationDiagram,
   NativeClientDiagram,
@@ -18,6 +19,7 @@ import type { MDXComponents } from 'mdx/types';
 const components: MDXComponents = {
   AutopilotDiagram,
   DemoModeDiagram,
+  HarnessDiagram,
   Illustrative,
   MigrationDiagram,
   NativeClientDiagram,

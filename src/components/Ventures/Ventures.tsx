@@ -1,102 +1,117 @@
 import React from 'react';
 
-import { Badge } from '@/components/ui/badge';
 import { TrackedLink } from '@/components/TrackedLink';
-import { buttonVariants } from '@/components/ui/button';
 
 import { cn } from '@/lib/utils';
 
-import { Ventures as VenturesData, VentureProduct } from '@/types/Venture';
+import { VentureProduct, Ventures as VenturesData } from '@/types/Venture';
 
 import Image from 'next/image';
+import { ArrowUpRightIcon } from 'lucide-react';
 import { renderInline } from '@/utilities/markdown';
 import { getCaseStudy } from '@/content/case-studies';
 import { formatMonth, formatPeriod } from '@/utilities/date';
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
 
-const ProductCard = ({ product }: { product: VentureProduct }) => (
-  <article className='overflow-hidden rounded-xl border bg-card'>
-    <a
-      href={product.href}
-      target='_blank'
-      rel='noopener noreferrer'
-      tabIndex={-1}
-      aria-hidden='true'
-      className='block border-b bg-muted'
-    >
+const Arrow = () => <ArrowUpRightIcon aria-hidden='true' />;
+
+const System = ({
+  system,
+}: {
+  system: NonNullable<VentureProduct['systems']>[number];
+}) => (
+  <div className='panel rise p-6 sm:p-8'>
+    <h4 className='subtitle'>{system.title}</h4>
+    <p className='mt-2 max-w-[48ch] text-pretty text-soft'>{system.text}</p>
+    <ol className='mt-7'>
+      {system.steps.map((step, index) => {
+        const isLast = index === system.steps.length - 1;
+        const isWaiting = step === system.waitsAt;
+        return (
+          <li key={step} className='relative flex gap-5 pb-5 last:pb-0'>
+            {!isLast && (
+              <span
+                className='absolute bottom-0 left-[5px] top-2 border-l-[3px] border-brand'
+                aria-hidden='true'
+              />
+            )}
+            <span
+              className={cn(
+                'relative mt-1.5 size-[13px] shrink-0 rounded-full border-4 bg-card',
+                isWaiting ? 'border-waiting' : 'border-foreground'
+              )}
+              aria-hidden='true'
+            />
+            <span className={cn(isWaiting && 'text-waiting')}>{step}</span>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+);
+
+const Product = ({ product }: { product: VentureProduct }) => (
+  <article className='space-y-5'>
+    <div className='panel rise grid overflow-hidden lg:grid-cols-[1.4fr_1fr]'>
       <Image
         src={product.imageUrl}
         alt={product.imageAlt}
         width={1200}
         height={630}
-        loading={'eager'}
-        sizes='(min-width: 672px) 624px, 100vw'
-        className='w-full h-auto'
+        sizes='(min-width: 1024px) 700px, 100vw'
+        className='h-auto w-full self-center p-3 max-lg:pb-0 [border-radius:28px]'
       />
-    </a>
-    <div className='p-5 sm:p-6 space-y-5'>
-      <header className='flex items-center gap-3'>
-        <Image
-          src={product.iconUrl}
-          alt=''
-          width={40}
-          height={40}
-          className='size-10 rounded-[10px] border'
-        />
-        <div>
-          <h3 className='font-display text-base font-semibold tracking-tight'>
-            {product.name}
-          </h3>
-          <p className='text-xs text-muted-foreground'>
-            {product.role} since {formatMonth(product.start)}
-          </p>
-        </div>
-      </header>
-
-      <p className='text-base text-pretty max-w-prose'>{product.tagline}</p>
-
-      <dl className='flex flex-wrap gap-x-10 gap-y-4 border-y py-4'>
-        {product.highlights.map((highlight) => (
-          <div key={highlight.label} className='flex flex-col-reverse gap-0.5'>
-            <dt className='text-xs text-muted-foreground text-pretty'>
-              {highlight.label}
-            </dt>
-            <dd className='font-display text-lg font-semibold tracking-tight whitespace-nowrap'>
-              {highlight.value}
-            </dd>
+      <div className='flex flex-col p-6 sm:p-8'>
+        <header className='flex items-center gap-4'>
+          <Image
+            src={product.iconUrl}
+            alt=''
+            width={48}
+            height={48}
+            className='size-12 rounded-xl bg-white'
+          />
+          <div>
+            <h3 className='font-display text-3xl font-light tracking-[-0.035em]'>
+              {product.name}
+            </h3>
+            <p className='text-sm text-muted-foreground'>
+              {product.role}
+              {product.start && ` since ${formatMonth(product.start)}`}
+            </p>
           </div>
-        ))}
-      </dl>
-
-      <ul className='list-disc pl-4 marker:text-muted-foreground/60 space-y-1.5 text-sm text-pretty text-muted-foreground'>
-        {product.bullets.map((bullet) => (
-          <li key={bullet}>{renderInline(bullet)}</li>
-        ))}
-      </ul>
-
-      {product.caseStudy && getCaseStudy(product.caseStudy) && (
-        <TrackedLink
-          href={`/work/${product.caseStudy}`}
-          event='Case study open'
-          eventData={{ project: product.name }}
-          className='inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline'
-        >
-          Read how I built Autopilot
-          <ArrowRightIcon className='size-3.5' aria-hidden='true' />
-        </TrackedLink>
-      )}
-
-      <div className='flex flex-wrap items-center justify-between gap-4'>
-        <ul className='flex flex-wrap gap-1.5' aria-label='Built with'>
-          {product.stack.map((item) => (
-            <li key={item}>
-              <Badge variant='outline' className='font-normal'>
-                {item}
-              </Badge>
-            </li>
-          ))}
-        </ul>
-        <div className='flex flex-wrap gap-2'>
+        </header>
+        {product.status && (
+          <p className='label mt-5 text-muted-foreground'>[{product.status}]</p>
+        )}
+        <p className='mt-5 text-[17px] text-pretty'>{product.tagline}</p>
+        {product.highlights.length > 0 && (
+          <dl className='mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t pt-6'>
+            {product.highlights.map((highlight) => (
+              <div
+                key={highlight.label}
+                className='flex flex-col-reverse gap-0.5'
+              >
+                <dt className='text-sm text-muted-foreground'>
+                  {highlight.label}
+                </dt>
+                <dd className='whitespace-nowrap font-display text-2xl font-light tracking-tight'>
+                  {highlight.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className='mt-auto flex flex-wrap gap-x-8 pt-6'>
+          <TrackedLink
+            event='Product site click'
+            eventData={{ product: product.name }}
+            href={product.href}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='go'
+          >
+            {product.linkLabel}
+            <Arrow />
+          </TrackedLink>
           {product.appStoreUrl && (
             <TrackedLink
               event='App Store click'
@@ -104,83 +119,133 @@ const ProductCard = ({ product }: { product: VentureProduct }) => (
               href={product.appStoreUrl}
               target='_blank'
               rel='noopener noreferrer'
-              className={cn(
-                buttonVariants({ size: 'sm', variant: 'outline' }),
-                'gap-1'
-              )}
+              className='go'
             >
               Get the iOS app
-              <ArrowUpRightIcon className='size-3.5' aria-hidden='true' />
+              <Arrow />
             </TrackedLink>
           )}
-          <TrackedLink
-            event='Product site click'
-            eventData={{ product: product.name }}
-            href={product.href}
-            target='_blank'
-            rel='noopener noreferrer'
-            className={cn(buttonVariants({ size: 'sm' }), 'gap-1')}
-          >
-            {product.linkLabel}
-            <ArrowUpRightIcon className='size-3.5' aria-hidden='true' />
-          </TrackedLink>
         </div>
       </div>
     </div>
+
+    {product.systems && (
+      <div className='grid gap-5 md:grid-cols-2'>
+        {product.systems.map((system) => (
+          <System key={system.title} system={system} />
+        ))}
+      </div>
+    )}
+
+    {product.bullets.length > 0 && (
+      <div className='rise px-1 pt-4'>
+        <ul className='grid gap-x-12 gap-y-4 text-pretty text-soft md:grid-cols-2'>
+          {product.bullets.map((bullet) => (
+            <li key={bullet} className='border-t pt-4'>
+              {renderInline(bullet)}
+            </li>
+          ))}
+        </ul>
+        <p className='label mt-6 text-muted-foreground'>
+          {product.stack.join(' / ')}
+        </p>
+        {product.caseStudy && getCaseStudy(product.caseStudy) && (
+          <TrackedLink
+            href={`/work/${product.caseStudy}`}
+            event='Case study open'
+            eventData={{ project: product.name }}
+            className='go mt-3'
+          >
+            Read how I built Autopilot
+            <Arrow />
+          </TrackedLink>
+        )}
+      </div>
+    )}
   </article>
 );
 
 export const Ventures = ({ ventures }: { ventures: VenturesData }) => {
-  const { company, products } = ventures;
+  const { company, next, products } = ventures;
 
   return (
-    <div className='space-y-8'>
-      <div className='space-y-5'>
-        <header className='flex items-center gap-3'>
-          <span className='flex size-10 items-center justify-center rounded-full border bg-white'>
-            <Image
-              src={company.logoUrl}
-              alt=''
-              width={20}
-              height={20}
-              className='size-5'
+    <div className='space-y-16'>
+      {products.map((product) => (
+        <Product key={product.name} product={product} />
+      ))}
+
+      {next && (
+        <div className='panel rise relative isolate overflow-hidden p-6 sm:p-10'>
+          <svg
+            viewBox='0 0 600 300'
+            fill='none'
+            className='absolute bottom-0 right-0 -z-10 w-[min(44%,460px)] stroke-primary max-md:hidden'
+            aria-hidden='true'
+          >
+            <circle
+              cx='300'
+              cy='300'
+              r='110'
+              className='fill-brand stroke-none'
             />
-          </span>
-          <div className='flex-1'>
-            <h3 className='font-semibold leading-tight'>
-              <a
-                href={company.href}
-                target='_blank'
-                rel='noopener noreferrer'
-                className='inline-flex items-center gap-1 hover:text-primary'
-              >
-                {company.name}
-                <ArrowUpRightIcon className='size-3.5' aria-hidden='true' />
-              </a>
-            </h3>
-            <p className='text-xs text-muted-foreground'>
-              {company.role}, {company.location}
-            </p>
-          </div>
-          <p className='hidden sm:block text-xs tabular-nums text-muted-foreground'>
+            <circle cx='300' cy='300' r='150' opacity='.7' />
+            <circle cx='300' cy='300' r='205' opacity='.45' />
+            <circle cx='300' cy='300' r='270' opacity='.25' />
+          </svg>
+          <h3 className='title max-w-[14em]'>{next.title}</h3>
+          <p className='mt-4 max-w-[52ch] text-[17px] text-pretty text-soft'>
+            {next.text}
+          </p>
+          <p className='mt-4 max-w-[52ch] text-sm text-muted-foreground'>
+            {next.note}
+          </p>
+          <TrackedLink
+            event='DIANA click'
+            href={next.href}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='go mt-4'
+          >
+            {next.linkLabel}
+            <Arrow />
+          </TrackedLink>
+        </div>
+      )}
+
+      <div className='rise grid gap-8 md:grid-cols-[1fr_1.7fr] md:gap-16'>
+        <div>
+          <Image
+            src={company.logoUrl}
+            alt=''
+            width={48}
+            height={48}
+            className='size-12 rounded-xl bg-white p-2.5'
+          />
+          <h3 className='title mt-4'>{company.name}</h3>
+          <p className='mt-1 text-sm text-muted-foreground'>
+            {company.role}, {company.location}.{' '}
             {formatPeriod(company.start, null)}
           </p>
-        </header>
-        <p className='text-sm text-pretty max-w-prose'>{company.description}</p>
-        <dl className='grid gap-3 sm:grid-cols-[10rem_1fr] sm:gap-x-6 text-sm'>
+          <p className='mt-4 text-pretty text-soft'>{company.description}</p>
+          <a
+            href={company.href}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='go mt-3'
+          >
+            Visit Ldvloper
+            <Arrow />
+          </a>
+        </div>
+        <dl>
           {company.lines.map((line) => (
-            <React.Fragment key={line.title}>
-              <dt className='font-medium'>{line.title}</dt>
-              <dd className='text-muted-foreground text-pretty -mt-2 sm:mt-0'>
-                {line.text}
-              </dd>
-            </React.Fragment>
+            <div key={line.title} className='border-t py-5'>
+              <dt className='subtitle'>{line.title}</dt>
+              <dd className='mt-1.5 text-pretty text-soft'>{line.text}</dd>
+            </div>
           ))}
         </dl>
       </div>
-      {products.map((product) => (
-        <ProductCard key={product.name} product={product} />
-      ))}
     </div>
   );
 };

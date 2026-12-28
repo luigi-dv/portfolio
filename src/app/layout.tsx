@@ -4,18 +4,16 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 
 import { cn } from '@/lib/utils';
 
-import { ThemeProvider } from '@/providers/ThemeProvider';
-
 import type { Metadata } from 'next';
 
 import { Analytics } from '@vercel/analytics/next';
+import { JetBrains_Mono, Rubik } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { Instrument_Sans, Unbounded } from 'next/font/google';
 
 import './globals.css';
 
-const display = Unbounded({ subsets: ['latin'], variable: '--font-display' });
-const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
+const sans = Rubik({ subsets: ['latin'], variable: '--font-sans' });
 
 const description =
   'Full-stack engineer shipping web, mobile and cloud products from architecture to production. Senior engineer at Zoloo, founder of Ldvloper and Syncflow.';
@@ -38,17 +36,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang='en' data-scroll-behavior='smooth' suppressHydrationWarning>
+    <html lang='en' className='dark' data-scroll-behavior='smooth'>
       <body
         className={cn(
           'min-h-screen bg-background font-sans antialiased',
-          display.variable,
+          mono.variable,
           sans.variable
         )}
       >
-        <ThemeProvider attribute='class' defaultTheme='light'>
-          <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
-        </ThemeProvider>
+        <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
         <Analytics />
         <SpeedInsights />
       </body>

@@ -38,10 +38,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { default: Content } = await study.load();
 
   return (
-    <article className='space-y-10'>
+    <article className='mx-auto max-w-3xl space-y-10 pb-36 pt-12 sm:pt-24'>
       <Link
         href='/#work'
-        className='inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground'
+        className='label inline-flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground'
       >
         <ArrowLeftIcon className='size-3.5' aria-hidden='true' />
         Selected work

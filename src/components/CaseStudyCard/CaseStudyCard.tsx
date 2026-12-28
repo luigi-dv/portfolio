@@ -2,7 +2,7 @@ import React from 'react';
 
 import { TrackedLink } from '@/components/TrackedLink';
 
-import { ArrowRightIcon } from 'lucide-react';
+import { ArrowUpRightIcon } from 'lucide-react';
 import { CaseStudy } from '@/content/case-studies';
 
 /**
@@ -14,39 +14,36 @@ export const CaseStudyCard = ({
 }: {
   study: Omit<CaseStudy, 'load'>;
 }) => (
-  <article className='relative rounded-xl border bg-card p-5 sm:p-6 transition-colors hover:border-primary/60'>
-    <p className='text-xs text-muted-foreground'>
+  <article className='panel rise group relative flex flex-col p-6 transition-colors hover:bg-[#0e1528] sm:p-8'>
+    <p className='label text-muted-foreground'>
       {study.company}, {study.period}
     </p>
-    <h3 className='mt-1.5 font-display text-base sm:text-lg font-semibold tracking-tight text-balance'>
+    <h3 className='mt-4 font-display text-[clamp(1.6rem,2.3vw,2.1rem)] font-light leading-[1.15] tracking-[-0.03em] text-balance'>
       <TrackedLink
         href={`/work/${study.slug}`}
         event='Case study open'
         eventData={{ location: 'selected-work', project: study.slug }}
-        className='after:absolute after:inset-0 after:rounded-xl'
+        className='after:absolute after:inset-0 after:rounded-[28px]'
       >
         {study.title}
       </TrackedLink>
     </h3>
-    <p className='mt-2 text-sm text-muted-foreground text-pretty max-w-prose'>
+    <p className='mt-4 flex-1 text-[17px] text-soft text-pretty'>
       {study.summary}
     </p>
-    <dl className='mt-4 flex flex-wrap gap-x-8 gap-y-3 border-t pt-4'>
+    <dl className='mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t pt-6'>
       {study.facts.map((fact) => (
         <div key={fact.label} className='flex flex-col-reverse gap-0.5'>
-          <dt className='text-xs text-muted-foreground'>{fact.label}</dt>
-          <dd className='font-display text-base font-semibold tracking-tight whitespace-nowrap'>
+          <dt className='text-sm text-muted-foreground'>{fact.label}</dt>
+          <dd className='font-display text-2xl font-light tracking-tight whitespace-nowrap'>
             {fact.value}
           </dd>
         </div>
       ))}
     </dl>
-    <p
-      className='mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary'
-      aria-hidden='true'
-    >
+    <p className='go mt-6' aria-hidden='true'>
       Read the case study
-      <ArrowRightIcon className='size-3.5' />
+      <ArrowUpRightIcon />
     </p>
   </article>
 );
