@@ -3,6 +3,8 @@ import React from 'react';
 import { CaseStudyArticle } from '@/components/CaseStudyArticle';
 import { ILLUSTRATIVE_NOTE, Shot } from '@/components/CaseStudy';
 
+import { pageMetadata } from '@/lib/metadata';
+
 import type { Metadata } from 'next';
 
 import Link from 'next/link';
@@ -23,10 +25,12 @@ export async function generateMetadata({
   const shared = getSharedStudy((await params).id);
   if (!shared) return {};
   return {
-    description: shared.study.summary,
-    openGraph: { description: shared.study.summary, title: shared.study.title },
+    ...pageMetadata({
+      description: shared.study.summary,
+      title: shared.study.title,
+      type: 'article',
+    }),
     robots: { follow: false, index: false },
-    title: `${shared.study.title} | Luigelo Davila`,
   };
 }
 

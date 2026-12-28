@@ -1,3 +1,5 @@
+import type { CaseArt } from '@/lib/social-card/scenes';
+
 import type { MDXContent } from 'mdx/types';
 
 export interface CaseStudy {
@@ -11,6 +13,8 @@ export interface CaseStudy {
   stack: string[];
   /** Key facts shown above the write-up */
   facts: { label: string; value: string }[];
+  /** Scene on the share card */
+  art: CaseArt;
   /** Drafts render in development only and 404 in production */
   draft: boolean;
   load: () => Promise<{ default: MDXContent }>;
@@ -18,6 +22,7 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    art: 'migration',
     company: 'Zoloo',
     draft: false,
     facts: [
@@ -35,6 +40,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Moving invoicing out of a monolith without losing a record',
   },
   {
+    art: 'autopilot',
     company: 'Syncflow',
     draft: false,
     facts: [

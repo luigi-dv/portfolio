@@ -2,6 +2,8 @@ import React from 'react';
 
 import { CaseStudyArticle } from '@/components/CaseStudyArticle';
 
+import { pageMetadata } from '@/lib/metadata';
+
 import type { Metadata } from 'next';
 
 import Link from 'next/link';
@@ -24,11 +26,13 @@ export async function generateMetadata({
 }: CaseStudyPageProps): Promise<Metadata> {
   const study = getCaseStudy((await params).slug);
   if (!study) return {};
-  return {
+  return pageMetadata({
     description: study.summary,
-    openGraph: { description: study.summary, title: study.title },
-    title: `${study.title} | Luigelo Davila`,
-  };
+    path: `/work/${study.slug}`,
+    tags: study.stack,
+    title: study.title,
+    type: 'article',
+  });
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
