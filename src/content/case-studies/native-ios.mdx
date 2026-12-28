@@ -1,0 +1,74 @@
+import { Shot } from '@/components/CaseStudy';
+
+In 2026 I built two native iOS apps on my own: the iPhone and iPad app for Syncflow, my own product, and an app for online sellers that I build as a contractor. Different products, same playbook. This is the story of that playbook, told mostly through Syncflow, because that one is mine to show.
+
+## Why native
+
+Syncflow already had a web app and an MCP server, but people plan on their phones, and a wrapped web view would not feel like a real app. The other product came from the opposite side: it had a React Native app that worked, but home-screen widgets, passkeys and Face ID are what iOS does best, and in React Native each of those is a native bridge to write and keep alive.
+
+So both ended up in the same place: an empty SwiftUI project and one engineer.
+
+## My role
+
+Sole iOS engineer on both: architecture, code, tests, CI on Xcode Cloud, App Store submissions and the store screenshots. I also work on the backend side of both, which helped more than I expected. When an endpoint didn't fit the app, I could change the endpoint instead of working around it.
+
+## A thin client over the backend
+
+**The backend stays the source of truth.** The phone keeps a cache it can throw away, never a second copy of the data: no CloudKit, no sync engine. In Syncflow, the web app, the phone and AI agents all read and write the same backend, so there is one place where data can be wrong, not three.
+
+**Few layers, owned by one person.** SwiftUI with `@Observable` stores, one folder per feature, and a core layer with no UI that owns networking, tokens and the cache. No Redux-style architecture: it is a lot of ceremony for a team of one, and every new screen would pay for it. The network client is an actor, tokens live in the Keychain, and writes are optimistic with a rollback when the server says no.
+
+<NativeClientDiagram />
+
+**A widget should never sign you out.** Widgets read the token from a shared Keychain and make their own request, but they never refresh the token: if it has expired they show the last cached data. A widget that is a little stale is fine. A widget that signs the user out is not.
+
+**New iOS features behind one file.** Both apps support iOS 18 and use iOS 26's Liquid Glass. Every iOS 26 call goes through a single compatibility file with an iOS 18 fallback, so supporting the older version is one place to read instead of `if #available` checks spread across every screen.
+
+## No real data in a screenshot, ever
+
+App Store screenshots usually come from a test account, or a real one with the names blurred. I didn't want either, so both apps have a demo mode that only exists in debug builds. A UI test launches the real app with a flag, the demo mode signs in a fake user and swaps in a network stub, and every API call is answered from one catalog of fake data. The app doesn't know the difference, so the screenshots show the real screens.
+
+<DemoModeDiagram />
+
+Because the dates are anchored to today, every run gives the same screens with fresh data. Changing what the store shows means editing one file, and nobody ever has to decide which customer's data is safe to show.
+
+<Screens caption='Syncflow on iPhone: today, a plan broken into steps, and Autopilot asking before it acts. Captured by the demo mode, in English here and in five other languages for the store.'>
+  <Shot
+    basePath='/images/case-studies/native-ios'
+    src='syncflow-today.webp'
+    alt='Today screen with the next step, a day streak and estimate accuracy'
+  />
+  <Shot
+    basePath='/images/case-studies/native-ios'
+    src='syncflow-plan.webp'
+    alt='A plan for a product launch webinar broken into eight timed steps'
+  />
+  <Shot
+    basePath='/images/case-studies/native-ios'
+    src='syncflow-autopilot.webp'
+    alt='Autopilot screen with two drafts waiting for approval, each with Go ahead and Not now buttons'
+  />
+</Screens>
+
+## Six languages, and the grammar fought back
+
+Syncflow ships in English, Spanish, German, Polish, Ukrainian and Brazilian Portuguese, and I wanted the tests to notice a bad translation before a user did.
+
+- **Real plurals.** A count with a suffix reads fine in English and is wrong in four of the six languages, so every count became a real plural.
+- **Tests that don't read English.** The launch tests looked for English labels and failed ten of twelve runs once the app spoke six languages. They now look for identifiers.
+- **The smallest iPhone.** A layout check caught German and Polish labels pushing task titles off the screen.
+- **No missing strings.** A strict catalog check means a new string can't be merged without its five translations.
+
+## What got in the way
+
+**Tests that could reach the real App Store.** Syncflow sells a subscription with StoreKit 2, and its unit tests run inside the full app. Moving one StoreKit config file was enough to make tests fall through to Apple's sandbox store, so I added guards in the purchase code and a test that fails fast if the config is missing. Then an Xcode 26 regression made purchases deadlock in hosted tests. Instead of a workaround that would hang the whole suite, I disabled the four affected tests with the reason written next to them, to turn back on when Apple fixes the toolchain.
+
+**A backend that wasn't ready.** Syncflow's backend only knew browser sessions. Native Sign in with Apple needed it to accept a bearer token and to know the app's bundle ID, so the first iOS milestone was a backend change, shipped before the app could sign anyone in.
+
+## Outcome
+
+Both apps shipped to the App Store. Syncflow runs on iPhone and iPad in six languages, and one command per app regenerates every store screenshot, on every device, in every language.
+
+What I'd keep doing: decide early what the phone is allowed to own, and build the demo mode on day one. It started as a way to make screenshots, and it also gives me a signed-in app full of realistic data whenever I need one, without touching anyone's account.
+
+[See Syncflow](https://syncflow.me)

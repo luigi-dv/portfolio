@@ -57,6 +57,31 @@ export const caseStudies: CaseStudy[] = [
       'How I designed Syncflow Autopilot, a beta AI agent that never finishes a step without asking, and built it with parallel AI coding agents.',
     title: 'Building an AI agent that always asks first',
   },
+  {
+    art: 'nativeIos',
+    company: 'Syncflow and client work',
+    draft: false,
+    facts: [
+      { label: 'Native apps shipped', value: '2' },
+      { label: 'Languages in Syncflow', value: '6' },
+      { label: 'Real data in screenshots', value: 'None' },
+    ],
+    load: () => import('./native-ios.mdx'),
+    period: '2026',
+    role: 'Sole iOS engineer on both',
+    slug: 'native-ios',
+    stack: [
+      'Swift',
+      'SwiftUI',
+      'WidgetKit',
+      'StoreKit 2',
+      'Passkeys',
+      'Xcode Cloud',
+    ],
+    summary:
+      'How I took two products native on iOS: a thin client over the backend, a demo mode that keeps real data out of every screenshot, and translations the tests enforce.',
+    title: 'Two native iOS apps, one way of building them',
+  },
 ];
 
 /** Drafts show in development, or in a local build run with SHOW_DRAFTS=1 */
