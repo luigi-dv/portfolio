@@ -20,18 +20,24 @@ const domain = new URL(profile.url).host;
 
 const loadAssets = async () => {
   const [avatar, rubik, mono] = await Promise.all([
-    readFile(join(process.cwd(), 'public/images/avatar.png')),
+    readFile(join(process.cwd(), 'public/images/luigelo-davila.jpg')),
     readFile(join(process.cwd(), 'src/assets/fonts/Rubik-Light.ttf')),
     readFile(join(process.cwd(), 'src/assets/fonts/JetBrainsMono-Regular.ttf')),
   ]);
   return {
-    avatar: `data:image/png;base64,${avatar.toString('base64')}`,
+    avatar: `data:image/jpeg;base64,${avatar.toString('base64')}`,
     fonts: [
       { data: rubik, name: 'Rubik', weight: 300 as const },
       { data: mono, name: 'JetBrains Mono', weight: 400 as const },
     ],
   };
 };
+
+/** The photo is dark, so a thin ring keeps its edge visible on black */
+const avatarFrame = {
+  border: '2px solid rgba(255,255,255,0.35)',
+  borderRadius: 9999,
+} as const;
 
 const mono = {
   fontFamily: 'JetBrains Mono',
@@ -80,13 +86,7 @@ export const homeCard = async () => {
           paddingTop: 62,
         }}
       >
-        <img
-          src={avatar}
-          alt=''
-          width={124}
-          height={124}
-          style={{ borderRadius: 9999 }}
-        />
+        <img src={avatar} alt='' width={124} height={124} style={avatarFrame} />
         <div
           style={{
             fontSize: 122,
@@ -151,13 +151,7 @@ export const articleCard = async ({
         }}
       >
         <div style={{ alignItems: 'center', display: 'flex', gap: 18 }}>
-          <img
-            src={avatar}
-            alt=''
-            width={56}
-            height={56}
-            style={{ borderRadius: 9999 }}
-          />
+          <img src={avatar} alt='' width={56} height={56} style={avatarFrame} />
           <div style={{ fontSize: 30 }}>{profile.name}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
