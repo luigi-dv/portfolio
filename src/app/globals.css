@@ -206,6 +206,49 @@
   }
 }
 /* One place along the belt: 34 units on the x axis */
+/*
+ * The road in the "Be the firewall" game. The resting transform is where the
+ * request ends up, so without motion it still stands in the right place.
+ */
+.lane-travel,
+.lane-waiting,
+.lane-through,
+.lane-blocked {
+  transform: translate(var(--to));
+}
+.lane-through,
+.lane-blocked {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lane-travel {
+    animation: lane-move var(--limit) linear;
+  }
+  .lane-waiting {
+    animation: lane-move 0.7s ease-out;
+  }
+  .lane-through {
+    animation: lane-leave 0.45s ease-in;
+  }
+  .lane-blocked {
+    animation: lane-leave 0.45s ease-out;
+  }
+}
+@keyframes lane-move {
+  from {
+    transform: translate(var(--from));
+  }
+}
+@keyframes lane-leave {
+  from {
+    opacity: 1;
+    transform: translate(var(--from));
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
 @keyframes iso-conveyor {
   to {
     transform: translate(29.44px, 17px);

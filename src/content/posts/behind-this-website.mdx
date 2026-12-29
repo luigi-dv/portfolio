@@ -1,12 +1,33 @@
+import { FirewallGame } from '@/components/FirewallGame';
+
 A portfolio looks like the simplest kind of website: some text, some pictures. But it runs on the same internet as everything else, and it's the first piece of my work most people see. So I treat it like a small production system. This is what sits behind it.
 
 ## The safest part is the part that isn't there
 
-There is no login, no database, no contact form and no public API of my own. The contact buttons just open your email app. Every one of those would be something to protect, update and watch, and this site doesn't need them.
+There is no login, no database and no contact form. The contact buttons just open your email app. Every one of those would be something to protect, update and watch, and this site doesn't need them.
 
 Most pages are built ahead of time and served as finished files. The one thing that changes on its own is my GitHub activity. The server asks GitHub for it at most once an hour, with a token that never reaches your browser. If GitHub is down, that part is left out and the page still works.
 
 I do count visits and a few clicks, like the ones on the email buttons, with Vercel's analytics. It helps me see which pages are useful.
+
+## Your turn
+
+Before the rules, a small game. Every website gets requests all day, and most of the ones that matter look ordinary. See how many you can tell apart.
+
+<FirewallGame />
+
+The easy ones are easy on purpose. The interesting ones come in pairs: the same address, the same action, and only the context says which is which. That's why good protection looks at who is asking and how often, and not only at what they ask for.
+
+## What protects the game
+
+The game is the only server code I wrote for this site. It's a small program in Rust with one address and two jobs: deal a round and score it. Adding it meant following my own rules:
+
+- **It stores nothing.** Each round is built from a number, so the server can score it later without remembering you.
+- **It accepts one shape of message.** Anything longer than a page of text, or that doesn't look like a finished round, is refused without details.
+- **The answers stay on the server** until you finish. Hiding them in the page would be easier, and anyone could read them there.
+- **If it breaks, only the game breaks.** The rest of the page doesn't wait for it.
+
+I chose Rust because it makes you deal with the bad cases before the program compiles, and that is a good habit for the one door you leave open.
 
 ## Telling the browser what to refuse
 

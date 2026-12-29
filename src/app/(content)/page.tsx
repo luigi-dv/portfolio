@@ -92,7 +92,7 @@ const Home = async () => {
           alt={profile.name}
           size={112}
           isFirst
-          className='size-24 sm:size-28'
+          className='size-24 ring-1 ring-white/35 sm:size-28'
         />
         <h1 className='mt-7 font-display text-[clamp(2.75rem,7vw,5.25rem)] font-light leading-[1.04] tracking-[-0.035em]'>
           {profile.name}

@@ -42,6 +42,14 @@ const securityHeaders = [
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
 ];
 
+/**
+ * On Vercel, api/firewall.rs is served at /api/firewall. Elsewhere the Rust
+ * server runs beside Next.js (`npm run dev:api`) and requests go through here.
+ */
+const firewallApi =
+  process.env.FIREWALL_API_URL ??
+  (isProduction ? undefined : 'http://127.0.0.1:3001');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
@@ -49,6 +57,11 @@ const nextConfig = {
   },
   images: { formats: ['image/avif', 'image/webp'] },
   poweredByHeader: false,
+  async rewrites() {
+    return firewallApi
+      ? [{ destination: firewallApi, source: '/api/firewall' }]
+      : [];
+  },
 };
 
 // Case studies are MDX files in src/content, loaded by the /work/[slug] route

@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "dev:api": "VERCEL_DEV_PORT=3001 cargo run --bin firewall",
     "build": "next build",
     "start": "next start",
     "case:new": "node scripts/case-links.mjs new",
