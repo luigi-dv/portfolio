@@ -18,7 +18,9 @@ npm run dev            # http://localhost:3000
 
 `npm run lint` checks the code.
 
-The game in the "What is behind this website" post needs its API, a small Rust program. With [Rust](https://rustup.rs) installed, run `npm run dev:api` in a second terminal; `cargo test` checks its rules. Without it, only the game is missing.
+The first game in the "What is behind this website" post needs its API, a small Rust program. With [Rust](https://rustup.rs) installed, run `npm run dev:api` in a second terminal; `cargo test` checks its rules. Without it, only that game is missing.
+
+The second game there, a simulated server, is Rust compiled to WebAssembly and needs nothing to run: the compiled file is committed. After changing `rust/shop`, run `cargo test` in that folder and then `npm run build:shop` (once: `rustup target add wasm32-unknown-unknown`).
 
 ## How it's put together
 
@@ -26,7 +28,7 @@ Case studies are MDX files in `src/content/case-studies`, registered in a typed 
 
 The look follows [Syncflow Steady](https://steady.syncflow.me): one dark world, thin Rubik headlines, JetBrains Mono labels, and amber only for a step that waits for a person. The scene is raw WebGL in `src/components/SkillField`, with no 3D library: each point has a place in every shape, and elements with `data-stage` decide which shape shows. It rests under `prefers-reduced-motion` or when someone presses Stop animations.
 
-The only server code is `api/firewall.rs`, which Vercel builds into a function at `/api/firewall`. It deals and scores rounds of the game and stores nothing: a round is rebuilt from its seed. The rules and their tests are in `rust/`.
+The only server code is `api/firewall.rs`, which Vercel builds into a function at `/api/firewall`. It deals and scores rounds of the game and stores nothing: a round is rebuilt from its seed. The rules and their tests are in `rust/`. The simulated server in `rust/shop` is a separate crate that runs only in the visitor's browser, loaded when they start that game.
 
 ## Shared case studies
 
