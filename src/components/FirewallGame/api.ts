@@ -1,4 +1,4 @@
-/** Talks to the Rust function in api/firewall.rs, which owns the rules */
+/** Talks to the Rust function in api/firewall.rs; the types mirror adapters/http.rs in rust/firewall */
 
 export type Decision = 'allow' | 'block' | 'missed';
 

@@ -1,6 +1,6 @@
 # The one piece of server code on this site: the game API in api/firewall.rs.
-# Vercel builds each [[bin]] into a function; the rules live in the library so
-# they can be tested without a server.
+# Vercel builds each [[bin]] into a function. The game lives in the library, in
+# ports and adapters, so its rules can be tested without a server.
 [package]
 name = "portfolio-api"
 version = "0.1.0"
@@ -10,7 +10,7 @@ publish = false
 
 [lib]
 name = "firewall_game"
-path = "rust/firewall.rs"
+path = "rust/firewall/lib.rs"
 
 [[bin]]
 name = "firewall"

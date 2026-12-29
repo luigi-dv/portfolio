@@ -1,9 +1,23 @@
 //! Every request in the game. They arrive at an imaginary online shop. Each
 //! clue has to be enough to decide, without knowing any product or tool.
 
-use super::Case;
+use crate::domain::Case;
+use crate::ports::outbound::CaseLibrary;
 
-pub const ATTACKS: &[Case] = &[
+/// The cases that ship inside the program.
+pub struct BuiltInCases;
+
+impl CaseLibrary for BuiltInCases {
+    fn attacks(&self) -> &[Case] {
+        ATTACKS
+    }
+
+    fn visitors(&self) -> &[Case] {
+        VISITORS
+    }
+}
+
+const ATTACKS: &[Case] = &[
     Case {
         request: "GET /.env",
         clue: "No page links to this file. It is where servers keep passwords.",
@@ -66,7 +80,7 @@ pub const ATTACKS: &[Case] = &[
     },
 ];
 
-pub const VISITORS: &[Case] = &[
+const VISITORS: &[Case] = &[
     Case {
         request: "GET /products/red-shoes",
         clue: "First visit, coming from a search page.",
