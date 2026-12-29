@@ -20,9 +20,9 @@
     },
     {
       "title": "Move in small, verified steps",
-      "text": "Big changes go out progressively. At Zoloo we migrated the accounts with the fewest orders first, ran everything in shadow mode, and only moved on when the data matched. The waiting and checking isn't lost time: that's when the small things get fixed.",
+      "text": "Big changes go out progressively. On one migration we moved the accounts with the fewest orders first, ran everything in shadow mode, and only moved on when the data matched. The waiting and checking isn't lost time: that's when the small things get fixed.",
       "caseStudy": "invoicing-migration",
-      "linkLabel": "Read the Zoloo invoicing migration"
+      "linkLabel": "Read the invoicing migration"
     },
     {
       "title": "When something breaks, protect users first",

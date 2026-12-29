@@ -2,7 +2,7 @@
   "projects": [
     {
       "title": "Invoicing out of the monolith",
-      "context": "Zoloo",
+      "context": "E-commerce SaaS platform",
       "year": "2025–2026",
       "outcome": "Moved 40M+ invoices and credit notes into a new service with zero records lost, verified by counts, storage samples and side-by-side rendering, without a maintenance window.",
       "stack": ["Python", "FastAPI", "Celery", "RabbitMQ", "MySQL"],
