@@ -37,7 +37,7 @@ const allPosts: Post[] = [
     load: () => import('./correct-vat.mdx'),
     slug: 'correct-vat',
     summary:
-      'The new code did the maths properly, and we changed it to match the old one. Why a rounding difference matters when you move 40 million documents.',
+      'The new calculation was better on paper, and we changed it to match the old one. Why a rounding difference matters when customers already have the invoice.',
     title: 'The correct VAT was the wrong answer',
     topic: 'Migrations',
   },
