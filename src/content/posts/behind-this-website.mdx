@@ -1,4 +1,5 @@
 import { FirewallGame } from '@/components/FirewallGame';
+import { ShopGame } from '@/components/ShopGame';
 
 A portfolio looks like the simplest kind of website: some text, some pictures. But it runs on the same internet as everything else, and it's the first piece of my work most people see. So I treat it like a small production system. This is what sits behind it.
 
@@ -18,14 +19,26 @@ Before the rules, a small game. Every website gets requests all day, and most of
 
 The easy ones are easy on purpose. The interesting ones come in pairs: the same address, the same action, and only the context says which is which. That's why good protection looks at who is asking and how often, and not only at what they ask for.
 
-## What protects the game
+## Level two: the server
 
-The game is the only server code I wrote for this site. It's a small program in Rust with one address and two jobs: deal a round and score it. Adding it meant following my own rules:
+In real life nobody shows you the requests one by one. You get a server, some logs and customers who are still shopping. This one is a simulation: a small machine I wrote in Rust that runs inside your browser. It isn't a real server, and nothing you type leaves this page.
+
+<ShopGame />
+
+Be careful with the first fix that seems to work. A fix is finished when the cause is gone, and customers shouldn't pay for it.
+
+It's still a simple attacker. A real one can use thousands of addresses at once, and then a limit for each address isn't enough on its own.
+
+## What protects the games
+
+The first game has the only server code I wrote for this site. It's a small program in Rust with one address and two jobs: deal a round and score it. Adding it meant following my own rules:
 
 - **It stores nothing.** Each round is built from a number, so the server can score it later without remembering you.
 - **It accepts one shape of message.** Anything longer than a page of text, or that doesn't look like a finished round, is refused without details.
 - **The answers stay on the server** until you finish. Hiding them in the page would be easier, and anyone could read them there.
 - **If it breaks, only the game breaks.** The rest of the page doesn't wait for it.
+
+The second game has no server at all. The simulated one is a file your browser downloads when you press the button, and it runs in the same closed space as the rest of the page. To allow it I had to relax one of the rules below, the one about scripts. It lets the page start compiled programs like this one, and still refuses to turn text into JavaScript.
 
 I chose Rust because it makes you deal with the bad cases before the program compiles, and that is a good habit for the one door you leave open.
 
@@ -48,7 +61,7 @@ curl -sI https://luigelo.ldvloper.com
 
 My script rule still allows inline scripts, the ones written directly inside the page. A stricter version gives every script a one-time code, but then the server has to build each page for each visit, and I'd lose the finished files that make the site fast.
 
-With no user input and no accounts, I decided that was a fair trade. On an app with logins I'd decide the opposite. What matters to me is that it's a decision, written in a comment next to the code, and not something I forgot.
+With no accounts and nothing that keeps what you type, I decided that was a fair trade. On an app with logins I'd decide the opposite. What matters to me is that it's a decision, written in a comment next to the code, and not something I forgot.
 
 ## Other people's code
 
