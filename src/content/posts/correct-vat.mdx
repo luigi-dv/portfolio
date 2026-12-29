@@ -1,0 +1,34 @@
+When we moved invoicing out of the monolith at Zoloo, I compared the invoices the new service made with the ones customers already had. The VAT didn't always match, because the two rounded a bit differently. The new code was the one doing the maths properly. We changed it anyway.
+
+## How two correct answers can differ
+
+VAT has to be rounded to whole cents somewhere, and there is more than one reasonable place to do it. Here is a simple example, not the real code. Three lines of €1.17 each, with 21% VAT:
+
+- **Round each line, then add up:** €0.2457 becomes €0.25, three times. Total VAT: €0.75.
+- **Add up, then round once:** 21% of €3.51 is €0.7371. Total VAT: €0.74.
+
+Nobody made a mistake, and the totals still don't match.
+
+## Why a small difference matters
+
+The customer doesn't see your rounding. They see a document that says one thing and their own records that say another. They have to find out why, and that usually means a message to customer support. At one invoice it's nothing. When you're moving more than 40 million documents, "a small difference" is a lot of people asking the same question.
+
+There was a second reason. Those documents already existed. An invoice is a fiscal document, so the new service had to print what the old one printed, not a better version of it.
+
+## How we found it before customers did
+
+The new service ran in shadow mode first. It generated every invoice next to the old one, stored it apart and sent nothing. A job compared both: number, order, totals and VAT per rate. We could only continue when a large sample had zero differences.
+
+That rule did the work. If the target had been "almost the same", these differences would have passed.
+
+## What we did
+
+We made the new service match the old output exactly, as long as it also followed the fiscal rules. Any improvement to the calculation was left for later, as its own deliberate change.
+
+This is the part I'd repeat on any migration: **don't move something and improve it in the same step.** If the numbers change, you want to know it's because of the improvement and not because of the move.
+
+## What I'd do differently
+
+I'd match the old output exactly from the first day. And I'd write the comparison job before moving any data, because it's the only thing that tells you when you're done.
+
+The full story, with the plan and the mistakes, is in [the invoicing case study](/work/invoicing-migration).

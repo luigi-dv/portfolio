@@ -24,7 +24,8 @@ const readScroll = () => {
     const visible = Math.min(bottom, height) - Math.max(top, 0);
     strength = Math.max(strength, clamp(visible / (height * 0.55)));
   });
-  return { stage: stage ?? 0, strength };
+  // Whole shapes only: halfway between two is a tangle to stop on
+  return { stage: Math.round(stage ?? 0), strength };
 };
 
 interface Field {

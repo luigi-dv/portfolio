@@ -326,6 +326,134 @@ const nativeIos = (): Scene => {
   };
 };
 
-export const caseScenes = { autopilot, migration, nativeIos };
+/** Two invoices that agree on every line and differ by one coin */
+const vat = (): Scene => {
+  const top = 40;
+  const groups: SceneGroup[] = [
+    { shapes: prism(rect(-176, -162, 352, 324, 34), 0, 20, DARK) },
+  ];
+  [-150, 22].forEach((x, sheet) => {
+    groups.push({
+      shapes: prism(rect(x, -134, 128, 268, 12), 28, 12, {
+        ...DARK,
+        stroke: EDGE,
+        top: '#1B2C66',
+      }),
+    });
+    [0, 1, 2].forEach((row) => {
+      const place = rect(x + 18, -112 + row * 46, 92, 26, 6);
+      groups.push(
+        { shapes: prism(place, top, 10, BLUE) },
+        {
+          motion: { name: 'glow', pageOnly: true, step: row },
+          shapes: prism(place, top, 10, PALE),
+        }
+      );
+    });
+    // The totals: same width, one coin higher on the second invoice
+    const coins = sheet === 0 ? 3 : 4;
+    for (let coin = 0; coin < coins; coin++) {
+      groups.push({
+        shapes: prism(
+          rect(x + 36, 48, 56, 56, 28),
+          top + coin * 16,
+          12,
+          coin === 3 ? PALE : BLUE
+        ),
+      });
+    }
+  });
+  return {
+    description:
+      'Two invoices side by side with the same three lines. The totals are stacks of coins, and one stack is a single coin higher.',
+    groups,
+    labels: [
+      { align: 'center', at: [-86, -190, 60], text: 'Old code' },
+      { align: 'center', at: [126, -190, 60], text: 'New code' },
+      { align: 'center', at: [176, 162, -36], text: 'One cent apart' },
+    ],
+    origin: [310, 340],
+  };
+};
+
+/** A page over the browser's rules, over the server that built it */
+const website = (): Scene => {
+  const [rules, page] = [118, 220];
+  const legs: [number, number][] = [
+    [-120, 120],
+    [120, 120],
+    [120, -120],
+  ];
+  const groups: SceneGroup[] = [
+    { shapes: prism(rect(-162, -162, 324, 324, 34), 0, 34, DARK) },
+  ];
+  const connect = (from: number, to: number, step: number) => {
+    groups.push({
+      motion: { name: 'link' },
+      shapes: legs.map(([x, y]) =>
+        line(
+          [
+            [x, y, from],
+            [x, y, to],
+          ],
+          { dash: '5 6', stroke: EDGE, strokeWidth: 1.5 }
+        )
+      ),
+    });
+    legs.forEach(([x, y], i) =>
+      groups.push({
+        motion: { name: 'packet', pageOnly: true, step: step + i },
+        shapes: box([x - 5, y - 5, from], [10, 10, 10], PALE),
+      })
+    );
+  };
+  connect(34, rules, 0);
+  groups.push({
+    shapes: prism(rect(-150, -150, 300, 300, 30), rules, 10, {
+      ...BLUE,
+      top: '#2A51C4',
+    }),
+  });
+  connect(rules + 10, page, 3);
+  groups.push({
+    shapes: prism(rect(-150, -150, 300, 300, 20), page, 12, {
+      left: '#26376F',
+      right: '#1A2752',
+      stroke: '#9DB5FA',
+      top: '#050914',
+    }),
+  });
+  const parts: [number, number, number, number][] = [
+    [-28, -118, 56, 56],
+    [-92, -36, 184, 22],
+    [-64, 4, 128, 12],
+    [-116, 48, 104, 72],
+    [12, 48, 104, 72],
+  ];
+  parts.forEach(([x, y, w, h], i) => {
+    const place = rect(x, y, w, h, i === 0 ? 28 : 6);
+    groups.push({
+      shapes: prism(place, page + 12, 8, i < 2 ? PALE : BLUE),
+    });
+    if (i > 2)
+      groups.push({
+        motion: { name: 'glow', pageOnly: true, step: i },
+        shapes: prism(place, page + 12, 8, PALE),
+      });
+  });
+  return {
+    description:
+      'Three layers floating over each other: a server at the bottom, a sheet of browser rules in the middle, and the finished page on top. Data passes through the rules on its way up.',
+    groups,
+    labels: [
+      { align: 'center', at: [-150, -150, page + 60], text: 'The page' },
+      { align: 'center', at: [20, 112, rules + 10], text: 'The rules' },
+      { align: 'center', at: [162, 162, -28], text: 'The server' },
+    ],
+    origin: [326, 425],
+  };
+};
+
+export const caseScenes = { autopilot, migration, nativeIos, vat, website };
 
 export type CaseArt = keyof typeof caseScenes;

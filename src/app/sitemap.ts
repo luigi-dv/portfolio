@@ -2,6 +2,7 @@ import profile from '@/data/profile.json';
 
 import type { MetadataRoute } from 'next';
 
+import { posts } from '@/content/posts';
 import { caseStudies, isPublished } from '@/content/case-studies';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,7 +17,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       url: url(`/work/${study.slug}`),
     })),
-    ...['/about', '/ventures', '/research', '/cv'].map((path) => ({
+    ...posts.map((post) => ({
+      changeFrequency: 'yearly' as const,
+      lastModified: post.date,
+      priority: 0.7,
+      url: url(`/writing/${post.slug}`),
+    })),
+    ...['/about', '/ventures', '/research', '/writing', '/cv'].map((path) => ({
       changeFrequency: 'monthly' as const,
       lastModified,
       priority: 0.6,

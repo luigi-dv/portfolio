@@ -23,6 +23,8 @@ interface PageMetadataOptions {
   path?: string;
   type?: 'article' | 'website';
   tags?: string[];
+  /** `YYYY-MM-DD`, for articles */
+  publishedTime?: string;
 }
 
 /**
@@ -32,6 +34,7 @@ interface PageMetadataOptions {
 export const pageMetadata = ({
   description,
   path,
+  publishedTime,
   tags,
   title,
   type = 'website',
@@ -49,7 +52,7 @@ export const pageMetadata = ({
     description,
     openGraph:
       type === 'article'
-        ? { ...shared, authors: [profile.url], tags, type }
+        ? { ...shared, authors: [profile.url], publishedTime, tags, type }
         : { ...shared, type },
     title: `${title} | ${profile.name}`,
     twitter: {

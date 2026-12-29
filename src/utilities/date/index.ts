@@ -7,6 +7,9 @@ export const getCurrentYear = () => {
 /** `2025-07` → `Jul 2025` */
 export const formatMonth = (value: string) => dayjs(value).format('MMM YYYY');
 
+/** `2025-07-04` → `4 Jul 2025` */
+export const formatDay = (value: string) => dayjs(value).format('D MMM YYYY');
+
 /** `2025-07`, `null` → `Jul 2025 – Present` */
 export const formatPeriod = (start: string, end: string | null) =>
   `${formatMonth(start)} – ${end ? formatMonth(end) : 'Present'}`;

@@ -6,7 +6,7 @@ export interface FieldInput {
   /** Drawing buffer size, in device pixels */
   width: number;
   height: number;
-  /** Which shape to show; fractions are on the way between two */
+  /** Which shape to show */
   stage: number;
   strength: number;
   pointerX: number;
@@ -110,8 +110,8 @@ export const createRenderer = (
     const delta = last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
     if (isStill) {
-      // No travel between shapes: show the nearest one, at rest
-      shown.stage = Math.round(input.stage);
+      // No travel between shapes
+      shown.stage = input.stage;
       shown.strength = input.strength;
     } else {
       time += delta;
@@ -122,7 +122,8 @@ export const createRenderer = (
         x: input.pointerX - shown.x,
         y: input.pointerY - shown.y,
       };
-      shown.stage += gaps.stage * ease;
+      // Slower than the rest, so the points are seen travelling
+      shown.stage += gaps.stage * (1 - Math.exp(-delta * 3));
       shown.strength += gaps.strength * ease;
       shown.x += gaps.x * ease;
       shown.y += gaps.y * ease;
