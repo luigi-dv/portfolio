@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { JsonLd } from '@/components/JsonLd';
+
 import { Profile } from '@/types/Profile';
 
 interface ProfileJsonLdProps {
@@ -57,13 +59,5 @@ export const ProfileJsonLd = ({
     url: profile.url,
   };
 
-  return (
-    <script
-      type='application/ld+json'
-      // Escape `<` so the JSON can never close the script tag early
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, '\\u003c'),
-      }}
-    />
-  );
+  return <JsonLd data={data} />;
 };

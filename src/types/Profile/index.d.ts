@@ -33,6 +33,8 @@ export interface Profile {
   proof: { value: string; label: string }[];
   /** Shown in the hero; omit to hide */
   availability?: string;
+  /** One sentence at the end of every article */
+  authorLine: string;
   /** Paragraphs; supports `**bold**` */
   summary: string[];
   /** "How I work" section */
