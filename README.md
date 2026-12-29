@@ -28,7 +28,16 @@ Case studies are MDX files in `src/content/case-studies`, registered in a typed 
 
 The look follows [Syncflow Steady](https://steady.syncflow.me): one dark world, thin Rubik headlines, JetBrains Mono labels, and amber only for a step that waits for a person. The scene is raw WebGL in `src/components/SkillField`, with no 3D library: each point has a place in every shape, and elements with `data-stage` decide which shape shows. It rests under `prefers-reduced-motion` or when someone presses Stop animations.
 
-The only server code is `api/firewall.rs`, which Vercel builds into a function at `/api/firewall`. It deals and scores rounds of the game and stores nothing: a round is rebuilt from its seed. The rules and their tests are in `rust/`. The simulated server in `rust/shop` is a separate crate that runs only in the visitor's browser, loaded when they start that game.
+The only server code is `api/firewall.rs`, which Vercel builds into a function at `/api/firewall`. It deals and scores rounds of the game and stores nothing: a round is rebuilt from its seed. The game itself is in `rust/firewall`. The simulated server in `rust/shop` is a separate crate that runs only in the visitor's browser, loaded when they start that game.
+
+Both Rust programs are built in ports and adapters, with dependencies pointing inwards:
+
+- `domain` has the rules, and knows nothing about HTTP, JSON or the browser.
+- `ports` are traits: `inbound` is what the outside can ask for, and `outbound` is what the game needs, like a random number.
+- `application` plays the game through those traits.
+- `adapters` connect them to the real world: HTTP and the system's random numbers for the first game, the text shell and WebAssembly for the second.
+
+`api/firewall.rs` and `rust/shop/src/lib.rs` choose the adapters and put the pieces together.
 
 ## Shared case studies
 

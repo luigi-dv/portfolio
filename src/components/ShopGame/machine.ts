@@ -1,4 +1,4 @@
-/** What the simulated server answers; the types mirror rust/shop/src */
+/** What the simulated server answers; the types mirror adapters/shell/view.rs in rust/shop/src */
 export interface Status {
   passwordsSafe: boolean;
   serverClean: boolean;
@@ -34,7 +34,7 @@ export interface Reply {
   status: Status;
 }
 
-/** Functions of rust/shop/src/wasm.rs. The first three return a length. */
+/** Functions of rust/shop/src/adapters/wasm.rs. The first three return a length. */
 interface Exports {
   boot: (seed: number) => number;
   next_tick: () => number;

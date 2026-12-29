@@ -72,6 +72,12 @@ pub enum Verdict {
     Limited,
 }
 
+#[derive(Debug, PartialEq)]
+pub enum RuleError {
+    Repeated,
+    TooMany,
+}
+
 #[derive(Default)]
 pub struct Firewall {
     rules: Vec<Rule>,
@@ -85,15 +91,15 @@ impl Firewall {
     }
 
     /// Adds a rule. A new limit replaces the old one for the same path.
-    pub fn add(&mut self, rule: Rule) -> Result<(), &'static str> {
+    pub fn add(&mut self, rule: Rule) -> Result<(), RuleError> {
         if let Rule::Limit { path, .. } = &rule {
             self.remove_limit(path);
         }
         if self.rules.contains(&rule) {
-            return Err("That rule is already there.");
+            return Err(RuleError::Repeated);
         }
         if self.rules.len() >= MAX_RULES {
-            return Err("Twenty rules is plenty. Remove one first.");
+            return Err(RuleError::TooMany);
         }
         self.rules.push(rule);
         Ok(())
