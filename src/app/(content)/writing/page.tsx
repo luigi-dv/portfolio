@@ -3,12 +3,12 @@ import React from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { SkillField } from '@/components/SkillField';
 
-import { pageMetadata } from '@/lib/metadata';
+import { FEED_PATH, pageMetadata } from '@/lib/metadata';
 
 import Link from 'next/link';
 import { posts } from '@/content/posts';
 import { formatDay } from '@/utilities/date';
-import { ArrowUpRightIcon } from 'lucide-react';
+import { ArrowUpRightIcon, RssIcon } from 'lucide-react';
 
 export const metadata = pageMetadata({
   description:
@@ -26,6 +26,13 @@ export default function WritingPage() {
         title='Writing'
         description='What sits behind the things people use: security, migrations, and the decisions nobody sees. Short, and from my own work.'
       />
+      <a
+        href={FEED_PATH}
+        className='label mb-4 inline-flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground'
+      >
+        <RssIcon className='size-3.5' aria-hidden='true' />
+        Follow by RSS
+      </a>
       <ul className='pb-36'>
         {posts.map((post) => (
           <li

@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { ArticleFooter } from '@/components/ArticleFooter';
+import { ArticleJsonLd } from '@/components/ArticleJsonLd';
 import { CaseStudyArticle } from '@/components/CaseStudyArticle';
 
 import { pageMetadata } from '@/lib/metadata';
@@ -9,6 +11,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeftIcon } from 'lucide-react';
+import { formatDay } from '@/utilities/date';
 import { caseStudies, getCaseStudy, isPublished } from '@/content/case-studies';
 
 interface CaseStudyPageProps {
@@ -29,6 +32,7 @@ export async function generateMetadata({
   return pageMetadata({
     description: study.summary,
     path: `/work/${study.slug}`,
+    publishedTime: study.published,
     tags: study.stack,
     title: study.title,
     type: 'article',
@@ -43,6 +47,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <article className='mx-auto max-w-3xl space-y-10 pb-36 pt-12 sm:pt-24'>
+      <ArticleJsonLd
+        type='Article'
+        title={study.title}
+        description={study.summary}
+        path={`/work/${study.slug}`}
+        keywords={study.stack}
+        publishedTime={study.published}
+      />
       <Link
         href='/#work'
         className='label inline-flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground'
@@ -54,7 +66,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       <CaseStudyArticle
         title={study.title}
         art={study.art}
-        byline={`${study.company}, ${study.period}. ${study.role}.`}
+        byline={`${study.company}, ${study.period}. ${study.role}. Published ${formatDay(study.published)}.`}
         facts={study.facts}
         stack={study.stack}
         notice={
@@ -67,6 +79,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       >
         <Content />
       </CaseStudyArticle>
+      <ArticleFooter path={`/work/${study.slug}`} />
     </article>
   );
 }

@@ -9,6 +9,8 @@ import { ProfileJsonLd } from '@/components/ProfileJsonLd';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
 import { ExperienceSummary } from '@/components/ExperienceSummary';
 
+import { pageAlternates } from '@/lib/metadata';
+
 import { getWorkData } from '@/services/workService';
 import { getContactData } from '@/services/contactService';
 import { getProfileData } from '@/services/profileService';
@@ -25,7 +27,7 @@ import { caseStudies, isPublished } from '@/content/case-studies';
 
 // No openGraph here: it would replace the layout's, image included
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  alternates: pageAlternates('/'),
 };
 
 /** The rest of the site, one door each */

@@ -2,6 +2,17 @@ import profile from '@/data/profile.json';
 
 import type { Metadata } from 'next';
 
+export const FEED_PATH = '/feed.xml';
+
+/**
+ * Canonical link plus the RSS feed. Next.js replaces a parent's `alternates`,
+ * so every page has to state the feed again.
+ */
+export const pageAlternates = (path: string): Metadata['alternates'] => ({
+  canonical: path,
+  types: { 'application/rss+xml': FEED_PATH },
+});
+
 /** The home page's preview, and the fallback for pages without their own */
 export const siteOpenGraph = {
   description:
@@ -47,7 +58,7 @@ export const pageMetadata = ({
     ...(path && { url: path }),
   };
   return {
-    ...(path && { alternates: { canonical: path } }),
+    ...(path && { alternates: pageAlternates(path) }),
     authors: [{ name: profile.name, url: profile.url }],
     description,
     openGraph:

@@ -10,6 +10,8 @@ export interface CaseStudy {
   company: string;
   role: string;
   period: string;
+  /** When it went on this site, `YYYY-MM-DD` */
+  published: string;
   stack: string[];
   /** Key facts shown above the write-up */
   facts: { label: string; value: string }[];
@@ -32,6 +34,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     load: () => import('./invoicing-migration.mdx'),
     period: '2025–2026',
+    published: '2026-10-07',
     role: 'Led the migration',
     slug: 'invoicing-migration',
     stack: ['Python', 'FastAPI', 'Celery', 'RabbitMQ', 'MySQL'],
@@ -50,6 +53,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     load: () => import('./syncflow-autopilot.mdx'),
     period: '2026',
+    published: '2026-10-07',
     role: 'Founder and sole engineer',
     slug: 'syncflow-autopilot',
     stack: ['Next.js', 'TypeScript', 'MCP', 'LLM APIs'],
@@ -68,6 +72,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     load: () => import('./fliprate.mdx'),
     period: '2026',
+    published: '2026-12-29',
     role: 'Designed, built and ran the test',
     slug: 'fliprate',
     stack: ['Python', 'Claude API', 'Groq', 'LLM evaluation'],
@@ -86,6 +91,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     load: () => import('./native-ios.mdx'),
     period: '2026',
+    published: '2026-12-28',
     role: 'Sole iOS engineer on both',
     slug: 'native-ios',
     stack: [

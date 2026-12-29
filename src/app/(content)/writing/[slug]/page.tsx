@@ -2,6 +2,8 @@ import React from 'react';
 
 import { Prose } from '@/components/Prose';
 import { IsoScene } from '@/components/IsoScene';
+import { ArticleFooter } from '@/components/ArticleFooter';
+import { ArticleJsonLd } from '@/components/ArticleJsonLd';
 
 import { pageMetadata } from '@/lib/metadata';
 
@@ -45,6 +47,14 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <article className='mx-auto max-w-3xl space-y-10 pb-36 pt-12 sm:pt-24'>
+      <ArticleJsonLd
+        type='BlogPosting'
+        title={post.title}
+        description={post.summary}
+        path={`/writing/${post.slug}`}
+        keywords={[post.topic]}
+        publishedTime={post.date}
+      />
       <Link
         href='/writing'
         className='label inline-flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground'
@@ -67,6 +77,7 @@ export default async function PostPage({ params }: PostPageProps) {
       <Prose>
         <Content />
       </Prose>
+      <ArticleFooter path={`/writing/${post.slug}`} />
     </article>
   );
 }
