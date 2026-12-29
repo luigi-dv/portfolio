@@ -58,6 +58,24 @@ export const caseStudies: CaseStudy[] = [
     title: 'Building an AI agent that always asks first',
   },
   {
+    art: 'flipRate',
+    company: 'Apart AI x Epistemics sprint',
+    draft: false,
+    facts: [
+      { label: 'Models tested', value: '6' },
+      { label: 'Worst drop in right answers', value: '58%' },
+      { label: 'With one sentence added', value: '7%' },
+    ],
+    load: () => import('./fliprate.mdx'),
+    period: '2026',
+    role: 'Designed, built and ran the test',
+    slug: 'fliprate',
+    stack: ['Python', 'Claude API', 'Groq', 'LLM evaluation'],
+    summary:
+      'I tested how often six AI models give up a right answer when someone simply insists. One gave up 58% of them, one gave up none, and a single sentence in the prompt changed the result.',
+    title: 'Which AI models drop a right answer when you insist?',
+  },
+  {
     art: 'nativeIos',
     company: 'Syncflow and client work',
     draft: false,

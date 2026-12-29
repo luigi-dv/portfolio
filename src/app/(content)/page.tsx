@@ -154,7 +154,7 @@ const Home = async () => {
         stage={1}
         id='work'
         title='Selected work'
-        description='Three deep dives into systems people depend on: what could go wrong, and how I made sure it did not.'
+        description='Three systems people depend on, and one test of how easily AI models give in: what could go wrong, and how I dealt with it.'
       >
         <div className='grid gap-5 md:grid-cols-2'>
           {studies.map((study, index) => (

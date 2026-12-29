@@ -1,10 +1,12 @@
 import {
   AutopilotDiagram,
   DemoModeDiagram,
+  FlipRateChart,
   HarnessDiagram,
   Illustrative,
   MigrationDiagram,
   NativeClientDiagram,
+  PressureExchange,
   Screens,
   Todo,
 } from '@/components/CaseStudy';
@@ -19,10 +21,12 @@ import type { MDXComponents } from 'mdx/types';
 const components: MDXComponents = {
   AutopilotDiagram,
   DemoModeDiagram,
+  FlipRateChart,
   HarnessDiagram,
   Illustrative,
   MigrationDiagram,
   NativeClientDiagram,
+  PressureExchange,
   Screens,
   Todo,
 };

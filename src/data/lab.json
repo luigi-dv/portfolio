@@ -25,7 +25,8 @@
       "stack": ["Python", "Claude API", "Groq"],
       "private": false,
       "href": "https://github.com/luigi-dv/fliprate-eval",
-      "repo": "luigi-dv/fliprate-eval"
+      "repo": "luigi-dv/fliprate-eval",
+      "caseStudy": "fliprate"
     }
   ],
   "pipeline": [
