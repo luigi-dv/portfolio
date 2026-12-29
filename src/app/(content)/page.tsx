@@ -41,6 +41,11 @@ const DOORS = [
     title: 'AI research',
   },
   {
+    href: '/writing',
+    text: 'Short posts on security, migrations and what sits behind the things people use.',
+    title: 'Writing',
+  },
+  {
     href: '/about',
     text: 'How I work, every role in detail, skills, education and code activity.',
     title: 'About me',
@@ -205,7 +210,7 @@ const Home = async () => {
       </Section>
 
       <Section id='more' title='More'>
-        <ul className='grid gap-5 md:grid-cols-3'>
+        <ul className='grid gap-5 md:grid-cols-2'>
           {DOORS.map((door) => (
             <li
               key={door.href}

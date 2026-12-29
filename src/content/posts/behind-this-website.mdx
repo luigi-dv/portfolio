@@ -1,0 +1,57 @@
+A portfolio looks like the simplest kind of website: some text, some pictures. But it runs on the same internet as everything else, and it's the first piece of my work most people see. So I treat it like a small production system. This is what sits behind it.
+
+## The safest part is the part that isn't there
+
+There is no login, no database, no contact form and no public API of my own. The contact buttons just open your email app. Every one of those would be something to protect, update and watch, and this site doesn't need them.
+
+Most pages are built ahead of time and served as finished files. The one thing that changes on its own is my GitHub activity. The server asks GitHub for it at most once an hour, with a token that never reaches your browser. If GitHub is down, that part is left out and the page still works.
+
+I do count visits and a few clicks, like the ones on the email buttons, with Vercel's analytics. It helps me see which pages are useful.
+
+## Telling the browser what to refuse
+
+Every page arrives with a set of rules for the browser. You don't see them, but they decide what happens if something goes wrong:
+
+- **Only load things from this site.** Scripts, fonts and connections to anywhere else are refused. Even the fonts are hosted here, so reading this page doesn't tell a font provider that you did.
+- **Never show this site inside another one.** That stops someone from placing it under a fake button.
+- **Always use a secure connection.** The browser remembers this for two years.
+- **No camera, microphone or location.** The site never asks, and nothing running on it can.
+
+You can see them yourself:
+
+```bash
+curl -sI https://luigelo.ldvloper.com
+```
+
+## The rule that isn't perfect
+
+My script rule still allows inline scripts, the ones written directly inside the page. A stricter version gives every script a one-time code, but then the server has to build each page for each visit, and I'd lose the finished files that make the site fast.
+
+With no user input and no accounts, I decided that was a fair trade. On an app with logins I'd decide the opposite. What matters to me is that it's a decision, written in a comment next to the code, and not something I forgot.
+
+## Other people's code
+
+Most of the code in any modern website was written by someone else, and this one is no exception. A bot checks the packages every week and opens one request with the small updates together. Big version jumps come separately, because those need a person to read what changed.
+
+I also remove what I stop using. A package that isn't there can't have a vulnerability.
+
+## Fast is also a feature
+
+The moving background is drawn live, and for a while it was a problem. A performance test reported 34 seconds of work for the browser. My own slower-phone test pointed at the background: it was competing with everything else on the page, including your scrolling.
+
+I moved the drawing to a separate worker and paused every animation you can't see. In that same test, on the home page:
+
+- **Work on the main thread** went from 5.1 to under 1 second.
+- **My photo** went from 732 KB to 6 KB, because it was being sent seven times wider than it's shown.
+
+It still looks the same, and that was the point.
+
+## If you have a website
+
+Three checks, ten minutes:
+
+1. Run the command above with your own address and look for `content-security-policy` and `strict-transport-security`.
+2. List what your site collects or stores, and ask if it still needs to.
+3. Look at your packages and remove one you no longer use.
+
+If you'd like someone else to look, security reviews are part of what I do at [Ldvloper](https://ldvloper.com).

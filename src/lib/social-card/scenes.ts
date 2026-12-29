@@ -95,4 +95,6 @@ export const scenes = {
   migration: caseArt('migration'),
   nativeIos: caseArt('nativeIos'),
   valley,
+  vat: caseArt('vat'),
+  website: caseArt('website'),
 };

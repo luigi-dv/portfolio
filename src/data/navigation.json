@@ -21,6 +21,11 @@
       "label": "AI research"
     },
     {
+      "href": "/writing",
+      "icon": "notebook",
+      "label": "Writing"
+    },
+    {
       "href": "/about",
       "icon": "user",
       "label": "About me"

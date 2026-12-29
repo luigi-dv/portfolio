@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { Prose } from '@/components/Prose';
 import { IsoScene } from '@/components/IsoScene';
 
 import type { CaseArt } from '@/lib/iso/scenes';
@@ -56,8 +57,6 @@ export const CaseStudyArticle = ({
       <IsoScene art={art} hasLabels className='mx-auto max-w-[560px]' />
     </figure>
 
-    <div className='prose prose-neutral dark:prose-invert prose-lg font-light text-soft prose-headings:font-light prose-strong:font-medium max-w-none text-pretty prose-headings:font-display prose-headings:tracking-[-0.03em] prose-h2:text-3xl prose-h2:mt-14 prose-a:text-primary prose-li:my-1 prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:text-[0.875em] prose-pre:rounded-2xl prose-pre:bg-card prose-pre:text-foreground'>
-      {children}
-    </div>
+    <Prose>{children}</Prose>
   </>
 );
