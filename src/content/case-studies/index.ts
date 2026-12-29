@@ -23,7 +23,7 @@ export interface CaseStudy {
 export const caseStudies: CaseStudy[] = [
   {
     art: 'migration',
-    company: 'Zoloo',
+    company: 'E-commerce SaaS platform',
     draft: false,
     facts: [
       { label: 'Records migrated', value: '40M+' },
@@ -36,7 +36,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'invoicing-migration',
     stack: ['Python', 'FastAPI', 'Celery', 'RabbitMQ', 'MySQL'],
     summary:
-      "How I moved invoicing out of Zoloo's monolith into its own service: shadow mode, the smallest accounts first, and 40M+ records migrated without losing one.",
+      'How I moved invoicing out of a monolith into its own service: shadow mode, the smallest accounts first, and 40M+ records migrated without losing one.',
     title: 'Moving invoicing out of a monolith without losing a record',
   },
   {

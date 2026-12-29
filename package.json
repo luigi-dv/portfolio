@@ -9,6 +9,7 @@
     "dev": "next dev",
     "dev:api": "VERCEL_DEV_PORT=3001 cargo run --bin firewall",
     "build": "next build",
+    "build:shop": "sh scripts/build-shop.sh",
     "start": "next start",
     "case:new": "node scripts/case-links.mjs new",
     "case:list": "node scripts/case-links.mjs list",

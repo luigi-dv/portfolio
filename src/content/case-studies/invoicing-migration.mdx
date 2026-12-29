@@ -1,4 +1,4 @@
-At Zoloo, a SaaS platform for bol.com sellers, I led the migration of our core business domains out of the monolith into microservices. This one is about invoicing: generating, numbering, storing and delivering every invoice and credit note, including the upload to bol.com.
+At a SaaS platform for online sellers, I led the migration of our core business domains out of the monolith into microservices. This one is about invoicing: generating, numbering, storing and delivering every invoice and credit note, including the upload to the marketplace where our users sell.
 
 ## How we ended up starting with invoicing
 
@@ -8,7 +8,7 @@ It also had to go before orders. If orders moved first, the new orders service w
 
 ## What I had to take care of
 
-Invoices are fiscal documents, and the upload to bol.com is important for our users. So two things were non-negotiable from day one: no maintenance window, and no invoice number skipped or repeated.
+Invoices are fiscal documents, and the upload to the marketplace is important for our users. So two things were non-negotiable from day one: no maintenance window, and no invoice number skipped or repeated.
 
 What worried me the most was losing events during the partial migration of users. That's why we started with the accounts that receive the fewest orders, and only moved bigger ones once everything held.
 
@@ -41,7 +41,7 @@ I went with the strangler fig pattern, moving users in cohorts. The order side p
 
 ## What zero data loss means to me
 
-In this case, zero data loss means we don't lose order events, and as a consequence we don't lose invoice generation or anything that comes after it: the emails, the upload to bol.com, and so on. And if something fails, it gets rescheduled, so users don't have headaches tracking it later, doing the task by hand or contacting customer support.
+In this case, zero data loss means we don't lose order events, and as a consequence we don't lose invoice generation or anything that comes after it: the emails, the upload to the marketplace, and so on. And if something fails, it gets rescheduled, so users don't have headaches tracking it later, doing the task by hand or contacting customer support.
 
 To be sure about it, we checked on several levels:
 
@@ -76,7 +76,7 @@ Some things I never delegated: queries, data checks, running scripts, business m
 
 - **40M+ historical invoices and credit notes** in the new service with **zero records lost**, checked by counts, storage samples and side-by-side generation.
 - No maintenance window: the whole migration ran with live traffic.
-- When my contract ended in November 2026, the new service was issuing invoices for the first accounts, covering every type of invoice, numbered exactly where the monolith stopped, with the rest moving progressively.
+- When my contract ended, the new service was issuing invoices for the first accounts, covering every type of invoice, numbered exactly where the monolith stopped, with the rest moving progressively.
 - Invoicing deploys on its own in minutes, with its own dashboard, instead of going with every monolith release.
 
 ## If you're about to do something similar

@@ -234,6 +234,31 @@
     animation: lane-leave 0.45s ease-out;
   }
 }
+/* Live traffic in the shop game. It only exists while motion is on. */
+.lane-visit {
+  opacity: 0;
+  animation: lane-visit 2.6s linear var(--delay) backwards;
+}
+@keyframes lane-visit {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  8% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+    transform: translate(var(--gate));
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--to));
+  }
+}
 @keyframes lane-move {
   from {
     transform: translate(var(--from));

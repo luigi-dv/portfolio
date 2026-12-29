@@ -7,11 +7,12 @@ const isProduction = process.env.NODE_ENV === 'production';
  * self-hosted by next/font and Vercel Analytics/Speed Insights load from
  * /_vercel. 'unsafe-inline' is needed for the inline scripts Next.js
  * emits on statically rendered pages (nonces require dynamic rendering, which
- * would turn off ISR).
+ * would turn off ISR). 'wasm-unsafe-eval' lets the page compile the simulated
+ * server of the shop game; it does not allow eval() of JavaScript.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
