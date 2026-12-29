@@ -92,6 +92,7 @@ const valley = () => {
 export const scenes = {
   autopilot: caseArt('autopilot'),
   cv,
+  flipRate: caseArt('flipRate'),
   migration: caseArt('migration'),
   nativeIos: caseArt('nativeIos'),
   valley,
