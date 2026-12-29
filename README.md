@@ -18,11 +18,15 @@ npm run dev            # http://localhost:3000
 
 `npm run lint` checks the code.
 
+The game in the "What is behind this website" post needs its API, a small Rust program. With [Rust](https://rustup.rs) installed, run `npm run dev:api` in a second terminal; `cargo test` checks its rules. Without it, only the game is missing.
+
 ## How it's put together
 
 Case studies are MDX files in `src/content/case-studies`, registered in a typed index that holds their metadata (company, period, stack, key facts) and a `draft` flag, so a study can be previewed in development and stays a 404 in production until it is ready. I chose MDX because the write-ups embed React diagrams next to the prose, which plain Markdown or a CMS would not allow. Posts work the same way, in `src/content/posts`. Everything else on the page (profile, experience, projects, testimonials) is JSON in `src/data`, so copy edits never touch a component. The CV is a page, `/cv`, laid out to print cleanly on A4.
 
 The look follows [Syncflow Steady](https://steady.syncflow.me): one dark world, thin Rubik headlines, JetBrains Mono labels, and amber only for a step that waits for a person. The scene is raw WebGL in `src/components/SkillField`, with no 3D library: each point has a place in every shape, and elements with `data-stage` decide which shape shows. It rests under `prefers-reduced-motion` or when someone presses Stop animations.
+
+The only server code is `api/firewall.rs`, which Vercel builds into a function at `/api/firewall`. It deals and scores rounds of the game and stores nothing: a round is rebuilt from its seed. The rules and their tests are in `rust/`.
 
 ## Shared case studies
 
