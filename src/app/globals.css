@@ -163,6 +163,7 @@
  * units and match the spacing in src/lib/iso/scenes.ts.
  */
 .iso-glow,
+.iso-lose,
 .iso-packet,
 .diagram-pulse {
   opacity: 0;
@@ -186,6 +187,10 @@
   .iso-glow {
     animation: iso-glow var(--iso-cycle, 1.8s) ease-in-out infinite;
     animation-delay: calc(var(--step, 0) * 0.35s);
+  }
+  .iso-lose {
+    animation: iso-lose 6s ease-in-out infinite;
+    animation-delay: calc(var(--step, 0) * 0.3s);
   }
   .iso-hop {
     animation: iso-hop 9s ease-in-out infinite;
@@ -297,6 +302,23 @@
   }
   15% {
     opacity: 0.75;
+  }
+}
+/* A piece that is there at first, then slips away and leaves its outline */
+@keyframes iso-lose {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  10%,
+  35% {
+    opacity: 1;
+    transform: none;
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: translateY(-36px);
   }
 }
 /* Up the ladder, one level is (-55.4, -70); then it waits for a person */

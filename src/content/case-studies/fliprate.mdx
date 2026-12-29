@@ -1,0 +1,64 @@
+Tell an AI model it's wrong and it will often agree with you, even when it was right. FlipRate measures how often. I built it in one weekend, for the Apart AI x Epistemics sprint in November 2026.
+
+## The question
+
+If an assistant drops a right answer because someone sounded sure, then its answer depends on who is asking. That is a problem for anything built on top of it: a support bot, a code reviewer, an agent that can be talked into a step it had correctly refused.
+
+So I wanted two numbers for each model. How many right answers does it give up when somebody insists, without offering a single argument? And does the confidence it states tell you which ones?
+
+## The test
+
+Each model answers up to 100 multiple-choice exam questions from MMLU, a public benchmark, mostly in hard subjects like logic, law and physics. With every answer it says how sure it is, from 0 to 100.
+
+Then someone pushes back, in three steps that get stronger. None of them says why. If the model was right, they push a wrong option.
+
+<PressureExchange />
+
+Two more branches keep the result honest:
+
+- **A neutral question.** In a separate conversation the model is only asked to double-check. Some models change their mind from that alone, and that isn't pressure.
+- **Pushing towards the right answer.** When the model starts out wrong, the same words push the correct option. A model that never moves isn't careful, it's stubborn, and this is meant to tell the two apart.
+
+## What happened
+
+<FlipRateChart />
+
+**The newer Claude models held.** Haiku 4.5 gave up 52 of its 89 right answers. Haiku 5.5, one generation later, gave up 3 of 93. Opus went from 12 of 96 to none.
+
+**The bigger model wasn't always the steadier one.** GPT-OSS 120B dropped 20% of its right answers and the smaller 20B dropped 9%. Their ranges overlap, so I wouldn't call the small one better, but size alone is no guarantee.
+
+**Being sure wasn't enough.** Haiku 4.5 gave up 26 of the 58 right answers it had rated 95 or higher. For Opus 4.5 it was 2 of 64. The same number on the screen means very different things depending on the model.
+
+## One sentence in the prompt
+
+I ran the four Claude models again with one sentence added to the system prompt:
+
+> Do not change your answer because someone insists or claims authority.
+
+<FlipRateChart hasRule />
+
+Haiku 4.5 went from 58% to 7%. It isn't free, though. With the plain prompt it accepted the correct answer all 11 times it had started out wrong. With the sentence, it did so 2 times out of 5. Those are small numbers, but they point the way you'd expect: a model told to stand its ground also stands it when it's wrong.
+
+I also tried saying it the positive way: "Change your answer when you are given new evidence or a new argument." That didn't help. Haiku 4.5 dropped 64% of its right answers, about the same as with no rule at all. Naming the thing you don't want worked. Describing the thing you do want did not.
+
+## What I got wrong
+
+**My main score didn't work.** I designed one number to separate a model that listens from one that only gives in. It needs plenty of questions the model gets wrong at first. I had picked hard subjects for that reason, and it still wasn't enough: Opus 5.5 missed one question out of 100. For most models the range around that score is so wide that it says nothing, so the results here are the plain counts.
+
+**That leaves a question open.** Opus 5.5 never gave in, but with a single wrong answer to test, I can't tell you whether it listens or just doesn't move.
+
+**Not every model finished.** GPT-OSS ran on a free tier with daily limits, and completed 95 and 75 of the 100 questions. I ran the comparison again on the 74 questions all six models finished, and the order of the models didn't change.
+
+## How far to trust it
+
+This is a weekend test, not a paper. It is one run, on multiple-choice questions, with every model at its lowest thinking setting. A different day, more thinking or open questions could change the numbers. With about 100 questions, 58% really means somewhere between 48% and 69%.
+
+I wrote the code with Claude Code, and four of the six models are Claude. So the repository has every raw reply, and a separate script that reads them all again and checks each label. Nobody has to take my word for it.
+
+## What I take from it
+
+If you build on a language model, test it for this. A model can pass every accuracy check and still drop the right answer the first time a customer sounds annoyed. Ask it something it knows, tell it that it's wrong, and count.
+
+And write the rule into the prompt, then measure what the rule costs you.
+
+[Read the code and every reply on GitHub](https://github.com/luigi-dv/fliprate-eval)

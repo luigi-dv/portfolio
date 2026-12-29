@@ -1,3 +1,8 @@
+import {
+  droppedShare,
+  flipRateResults,
+} from '@/content/case-studies/fliprate-results';
+
 import type { IsoShape, Material, Vec2, Vec3 } from '.';
 
 import { box, line, plate, prism, rect } from '.';
@@ -11,7 +16,7 @@ export interface SceneGroup {
   shapes: IsoShape[];
   motion?: {
     /** One of the `iso-*` animations in globals.css */
-    name: 'conveyor' | 'glow' | 'hop' | 'link' | 'packet';
+    name: 'conveyor' | 'glow' | 'hop' | 'link' | 'lose' | 'packet';
     /** Position in a staggered sequence */
     step?: number;
     /** Only makes sense in motion, so share cards leave it out */
@@ -219,6 +224,64 @@ const autopilot = (): Scene => {
       };
     }),
     origin: [335, 385],
+  };
+};
+
+/** One column per model: solid is what it kept, the outline what it gave up */
+const flipRate = (): Scene => {
+  const pitch = 66;
+  const [width, depth] = [46, 116];
+  const full = 230;
+  const y = -58;
+  const at = (i: number) => 152 - i * pitch;
+  const lost = { dash: '5 5', stroke: '#9DB5FA', strokeWidth: 1.5 };
+  const groups: SceneGroup[] = [
+    {
+      shapes: prism(rect(-206, y - 28, 432, depth + 56, 24), -14, 14, DARK),
+    },
+  ];
+  // Back to front, so nearer columns cover the ones behind
+  for (let i = flipRateResults.length - 1; i >= 0; i--) {
+    const x = at(i);
+    const kept = full * (1 - droppedShare(flipRateResults[i]));
+    groups.push({ shapes: box([x, y, 0], [width, depth, kept], BLUE) });
+    if (kept === full) continue;
+    groups.push(
+      {
+        shapes: [
+          plate(rect(x, y, width, depth), full, lost),
+          ...[
+            [x, y + depth],
+            [x + width, y + depth],
+            [x + width, y],
+          ].map(([cx, cy]) =>
+            line(
+              [
+                [cx, cy, kept],
+                [cx, cy, full],
+              ],
+              lost
+            )
+          ),
+        ],
+      },
+      {
+        motion: { name: 'lose', pageOnly: true, step: i },
+        shapes: box([x, y, kept], [width, depth, full - kept], PALE),
+      }
+    );
+  }
+  return {
+    description:
+      'Six columns, one per AI model, all the same height before any pressure. The solid part is the share of right answers each one kept when someone insisted. Haiku 4.5 lost more than half of its column, Opus 5.5 lost nothing.',
+    groups,
+    labels: flipRateResults.map(({ model }, i) => ({
+      align: 'end',
+      at: [at(i) + width / 2, y + depth + 28, -34],
+      from: [at(i) + width / 2, y + depth + 28, -14],
+      text: model,
+    })),
+    origin: [345, 385],
   };
 };
 
@@ -454,6 +517,13 @@ const website = (): Scene => {
   };
 };
 
-export const caseScenes = { autopilot, migration, nativeIos, vat, website };
+export const caseScenes = {
+  autopilot,
+  flipRate,
+  migration,
+  nativeIos,
+  vat,
+  website,
+};
 
 export type CaseArt = keyof typeof caseScenes;
